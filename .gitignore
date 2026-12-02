@@ -1,0 +1,5 @@
+target/
+__pycache__/
+scratch_thumbs/
+scripts/*.log
+scripts/nohup.out

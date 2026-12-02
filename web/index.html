@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il Tavolo dei Tarocchi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+/* Idea: un tavolo da gioco di panno verde, carte stampate d'epoca, un registro di carta
+   che si scrive carta dopo carta. Unico gesto forte: la distribuzione animata sul tavolo. */
+:root {
+  --felt: #123b2f;
+  --felt-deep: #0a2820;
+  --paper: #efe3c6;
+  --ink: #2b1d12;
+  --gold: #d2aa52;
+  --wine: #7d2230;
+  --display: "IM Fell English SC", "Iowan Old Style", Georgia, serif;
+  --body: "IM Fell DW Pica", "Iowan Old Style", Georgia, serif;
+  --deal: 750ms;
+  --flip: 850ms;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--felt-deep); }
+body {
+  margin: 0; min-height: 100vh; color: var(--paper); font-family: var(--body); font-size: 18px; line-height: 1.5;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(255,220,150,.13), transparent 60%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    var(--felt);
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 56px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; letter-spacing: .04em; text-wrap: balance; }
+h1 { font-size: clamp(30px, 5vw, 52px); color: var(--gold); text-align: center; }
+.sub { text-align: center; margin: 6px 0 26px; font-style: italic; opacity: .85; }
+button, select, textarea, input { font: inherit; color: inherit; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible, label:focus-within {
+  outline: 2px solid var(--gold); outline-offset: 3px;
+}
+
+/* ---------- impostazione ---------- */
+.setup { display: grid; gap: 22px; background: rgba(0,0,0,.25); border: 1px solid rgba(210,170,82,.35); padding: 22px; }
+.setup.collapsed { display: none; }
+.setup h2 { font-size: 18px; color: var(--gold); margin-bottom: 10px; }
+.decks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.deckopt { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1px solid rgba(239,227,198,.25); cursor: pointer; }
+.deckopt:has(input:checked) { border-color: var(--gold); background: rgba(210,170,82,.14); }
+.deckopt input { position: absolute; opacity: 0; pointer-events: none; }
+.deckopt img { width: 56px; aspect-ratio: 500/860; object-fit: cover; box-shadow: 0 3px 8px rgba(0,0,0,.5); }
+.deckopt b { display: block; font-family: var(--display); font-weight: 400; font-size: 17px; }
+.deckopt small { opacity: .75; font-style: italic; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+select, textarea {
+  width: 100%; background: rgba(0,0,0,.35); border: 1px solid rgba(239,227,198,.3); padding: 10px 12px; border-radius: 0;
+}
+select option { background: var(--felt-deep); }
+textarea { resize: vertical; min-height: 66px; }
+.descr { margin: 8px 0 0; font-style: italic; opacity: .85; min-height: 3em; }
+.check { display: flex; gap: 10px; align-items: center; margin-top: 12px; cursor: pointer; }
+.check input { accent-color: var(--gold); width: 18px; height: 18px; }
+.btn {
+  background: var(--gold); color: var(--ink); border: 0; padding: 12px 26px; cursor: pointer;
+  font-family: var(--display); font-size: 18px; letter-spacing: .06em;
+  box-shadow: 0 2px 0 #8d6d25;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.ghost { background: transparent; color: var(--paper); border: 1px solid rgba(239,227,198,.45); box-shadow: none; }
+.btn.small { padding: 8px 16px; font-size: 15px; }
+
+/* ---------- tavolo ---------- */
+.table { display: none; grid-template-columns: minmax(0, 1fr) 380px; gap: 26px; align-items: start; }
+.table.on { display: grid; }
+.stage-head { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-bottom: 14px; }
+.pile { position: relative; width: 62px; aspect-ratio: 500/860; flex: none; }
+.pc { position: absolute; inset: 0; }
+.pc:nth-child(1) { transform: translate(0,0); }
+.pc:nth-child(2) { transform: translate(-1px,-1px); }
+.pc:nth-child(3) { transform: translate(-2px,-2px); }
+.pc:nth-child(4) { transform: translate(-3px,-3px); }
+.pc:nth-child(5) { transform: translate(-4px,-4px); }
+.pile.shuffling .pc { animation: riffle 1.5s ease-in-out both; }
+.pile.shuffling .pc:nth-child(even) { --dir: -1; }
+.pile.shuffling .pc:nth-child(odd) { --dir: 1; }
+.pile.shuffling .pc:nth-child(2) { animation-delay: .1s; }
+.pile.shuffling .pc:nth-child(3) { animation-delay: .2s; }
+.pile.shuffling .pc:nth-child(4) { animation-delay: .3s; }
+.pile.shuffling .pc:nth-child(5) { animation-delay: .4s; }
+@keyframes riffle {
+  0%   { transform: translate(0,0) rotate(0); }
+  25%  { transform: translate(calc(var(--dir) * 54px), -8px) rotate(calc(var(--dir) * 12deg)); }
+  50%  { transform: translate(calc(var(--dir) * -20px), 4px) rotate(calc(var(--dir) * -5deg)); }
+  75%  { transform: translate(calc(var(--dir) * 40px), -4px) rotate(calc(var(--dir) * 8deg)); }
+  100% { transform: translate(0,0) rotate(0); }
+}
+.back {
+  width: 100%; height: 100%; border: 2px solid var(--gold); outline: 3px solid #f1e6c8; outline-offset: -7px; border-radius: 5px;
+  background-color: var(--wine);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 172'><g fill='none' stroke='%23d2aa52' stroke-width='1.1'><path d='M0 0L100 172M100 0L0 172M50 0L100 86L50 172L0 86Z M25 0L100 129M75 0L0 129M25 172L100 43M75 172L0 43' opacity='.45'/><circle cx='50' cy='86' r='24'/><circle cx='50' cy='86' r='16' opacity='.7'/></g><path fill='%23d2aa52' d='M50 62l5 19 19 5-19 5-5 19-5-19-19-5 19-5z'/></svg>");
+  background-size: 100% 100%; box-shadow: 0 2px 6px rgba(0,0,0,.55);
+}
+.progress { flex: 1 1 140px; min-width: 130px; }
+.progress .label { font-family: var(--display); letter-spacing: .06em; font-size: 15px; opacity: .9; }
+.dots { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+.dots i { width: 9px; height: 9px; border: 1px solid var(--gold); border-radius: 50%; transition: background .3s; }
+.dots i.on { background: var(--gold); }
+.chips { display: flex; gap: 6px; }
+.chip { background: transparent; border: 1px solid rgba(239,227,198,.4); padding: 4px 10px; cursor: pointer; font-size: 14px; }
+.chip[aria-pressed="true"] { border-color: var(--gold); background: rgba(210,170,82,.2); color: var(--gold); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+
+.board { position: relative; width: 100%; max-width: 620px; margin: 0 auto; }
+.slot { position: absolute; transform: translate(-50%, -50%); aspect-ratio: 500/860; z-index: 1; }
+.slot::before {
+  content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; border: 1px dashed rgba(239,227,198,.35);
+  border-radius: 5px; font-family: var(--display); font-size: clamp(11px, 2vw, 20px); color: rgba(239,227,198,.45);
+}
+.slot.dealt::before { opacity: 0; }
+.slot.cur { z-index: 5; }
+.fly { position: absolute; inset: 0; opacity: 0; transition: transform var(--deal) cubic-bezier(.2,.8,.25,1); filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
+.slot.dealt .fly { opacity: 1; }
+.rot { position: absolute; inset: 0; }
+.flip { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform var(--flip) cubic-bezier(.3,.7,.2,1); perspective: 900px; }
+.slot.flipped .flip { transform: rotateY(180deg); }
+.face, .flip > .back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face { transform: rotateY(180deg); overflow: hidden; border-radius: 4px; background: var(--paper); cursor: zoom-in; }
+.face img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.face.rev img { transform: rotate(180deg); }
+.slot.cur .face { box-shadow: 0 0 0 2px var(--gold), 0 0 18px 4px rgba(210,170,82,.55); }
+.slot[data-sp="1"] { z-index: 2; }
+
+/* ---------- registro ---------- */
+.log {
+  background: var(--paper); color: var(--ink); padding: 18px 18px 8px; position: sticky; top: 12px;
+  max-height: calc(100vh - 24px); overflow: auto; box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  background-image: linear-gradient(rgba(125,34,48,.0), rgba(125,34,48,.0));
+}
+.log h2 { font-size: 20px; color: var(--wine); border-bottom: 1px solid rgba(43,29,18,.3); padding-bottom: 8px; margin-bottom: 4px; }
+.log .q { font-style: italic; margin: 8px 0 0; }
+.entry { display: grid; grid-template-columns: 58px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(43,29,18,.18);
+  animation: rise .7s ease both; scroll-margin: 10px; }
+.entry.cur { background: linear-gradient(90deg, rgba(210,170,82,.28), transparent); margin: 0 -18px; padding-left: 18px; padding-right: 18px; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.entry img { width: 58px; aspect-ratio: 500/860; object-fit: cover; box-shadow: 0 2px 5px rgba(0,0,0,.4); cursor: zoom-in; }
+.entry img.rev { transform: rotate(180deg); }
+.entry .pos { font-family: var(--display); font-size: 13px; letter-spacing: .08em; color: var(--wine); margin: 0; }
+.entry h3 { font-size: 19px; line-height: 1.2; margin: 1px 0 2px; }
+.entry h3 small { font-family: var(--body); font-style: italic; font-size: 15px; color: var(--wine); letter-spacing: 0; }
+.entry .kw { font-style: italic; margin: 0 0 4px; opacity: .8; font-size: 16px; }
+.entry p.t { margin: 0; font-size: 17px; }
+.entry .verdict { margin: 8px 0 0; font-family: var(--display); font-size: 20px; color: var(--wine); }
+.synth { padding: 16px 0 14px; animation: rise .8s ease both; }
+.synth h3 { color: var(--wine); font-size: 18px; margin-bottom: 6px; }
+.synth p { margin: 0 0 8px; }
+.empty { padding: 18px 0; font-style: italic; opacity: .7; }
+
+.lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.82); display: none; place-items: center; z-index: 50; padding: 16px; cursor: zoom-out; }
+.lightbox.on { display: grid; }
+.lightbox figure { margin: 0; text-align: center; }
+.lightbox img { max-height: 82vh; max-width: 90vw; box-shadow: 0 10px 40px #000; }
+.lightbox img.rev { transform: rotate(180deg); }
+.lightbox figcaption { margin-top: 10px; font-family: var(--display); font-size: 20px; }
+.storia { margin: 28px auto 0; max-width: 760px; }
+.storia summary { cursor: pointer; font-family: var(--display); letter-spacing: .06em; color: var(--gold); }
+.storia p { margin: 10px 0 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.gal { position: fixed; inset: 0; z-index: 40; background: var(--felt-deep); overflow: auto; display: none; }
+.gal.on { display: block; }
+.galin { max-width: 1180px; margin: 0 auto; padding: 20px 16px 40px; }
+.galhead { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 18px; }
+.galhead h2 { color: var(--gold); font-size: 24px; margin-right: auto; }
+.galbody { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 26px; align-items: start; }
+.galgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 12px; }
+.gc { display: flex; flex-direction: column; justify-content: flex-start; background: none; border: 0; padding: 0; cursor: pointer; text-align: center; font-size: 13px; line-height: 1.25; }
+.gc img { display: block; width: 100%; aspect-ratio: 500/860; object-fit: cover; border-radius: 3px; box-shadow: 0 3px 8px rgba(0,0,0,.5); transition: transform .2s; }
+.gc:hover img { transform: translateY(-3px); }
+.gc span { display: block; margin-top: 5px; font-family: var(--display); letter-spacing: .03em; }
+.gc[aria-current="true"] img { box-shadow: 0 0 0 2px var(--gold), 0 0 16px 3px rgba(210,170,82,.5); }
+.gc[aria-current="true"] span { color: var(--gold); }
+.galdetail { background: var(--paper); color: var(--ink); padding: 18px; position: sticky; top: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.galdetail .pic { display: block; width: min(100%, 230px); margin: 0 auto 14px; aspect-ratio: 500/860; object-fit: cover; box-shadow: 0 5px 14px rgba(0,0,0,.45); transition: transform .5s; cursor: zoom-in; }
+.galdetail .pic.rev { transform: rotate(180deg); }
+.galdetail h3 { color: var(--wine); font-size: 24px; line-height: 1.2; }
+.galstoria { margin: 0 0 18px; max-width: 80ch; font-style: italic; opacity: .9; }
+.galstoria b { font-style: normal; color: var(--gold); font-family: var(--display); font-weight: 400; letter-spacing: .05em; }
+.galdetail h3 small { font-family: var(--body); font-size: 15px; font-style: italic; letter-spacing: 0; }
+.entry details { margin-top: 8px; font-size: 16px; }
+.entry summary { cursor: pointer; font-family: var(--display); font-size: 13px; letter-spacing: .08em; color: var(--wine); }
+.entry details p { margin: 4px 0 0; font-style: italic; }
+.galdetail .kw { font-style: italic; margin: 4px 0 12px; opacity: .85; }
+.galdetail h4 { font-family: var(--display); font-weight: 400; letter-spacing: .08em; font-size: 14px; color: var(--wine); margin: 12px 0 2px; }
+.galdetail p { margin: 0; }
+.galdetail .nav { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.galdetail .btn.ghost { color: var(--ink); border-color: rgba(43,29,18,.45); }
+footer { margin-top: 40px; font-size: 14px; opacity: .7; text-align: center; max-width: 760px; margin-inline: auto; }
+footer a { color: var(--gold); }
+
+@media (max-width: 920px) {
+  .table.on { grid-template-columns: minmax(0, 1fr); }
+  .log { position: static; max-height: none; }
+  .row { grid-template-columns: 1fr; }
+  .galbody { grid-template-columns: minmax(0, 1fr); }
+  .galdetail { position: static; order: -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --deal: 1ms; --flip: 1ms; }
+  .pile.shuffling .pc, .entry, .synth { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Il Tavolo dei Tarocchi</h1>
+  <p class="sub">Arcani maggiori, carte antiche, una lettura distribuita passo dopo passo.</p>
+
+  <section class="setup" id="setup" aria-label="Impostazioni della lettura">
+    <div>
+      <h2>Il mazzo</h2>
+      <div class="decks" id="decks"></div>
+    </div>
+    <div class="row">
+      <div>
+        <h2>Lo stendimento</h2>
+        <select id="spread" aria-label="Stendimento"></select>
+        <p class="descr" id="descr"></p>
+        <label class="check"><input type="checkbox" id="rov" checked> Includi le carte rovesciate</label>
+      </div>
+      <div>
+        <h2>La domanda</h2>
+        <textarea id="q" placeholder="Concentrati e scrivi la tua domanda (facoltativo)"></textarea>
+      </div>
+    </div>
+    <div class="cta"><button class="btn" id="start">Mescola e inizia</button>
+      <button class="btn ghost" id="sfoglia">Sfoglia le 22 carte</button></div>
+  </section>
+
+  <section class="table" id="table" aria-label="Tavolo">
+    <div>
+      <div class="stage-head">
+        <div class="pile" id="pile" aria-hidden="true"></div>
+        <div class="progress"><div class="label" id="plabel"></div><div class="dots" id="dots"></div></div>
+        <div class="chips" id="chips" role="group" aria-label="Cambia mazzo"></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="next">Gira la prossima carta</button>
+        <button class="btn ghost small" id="auto" aria-pressed="false">Automatico</button>
+        <button class="btn ghost small" id="sfoglia2">Sfoglia il mazzo</button>
+        <button class="btn ghost small" id="again">Nuova lettura</button>
+      </div>
+      <div class="board" id="board"></div>
+    </div>
+    <aside class="log" id="log" aria-live="polite"></aside>
+  </section>
+
+  <details class="storia">
+    <summary>Un po' di storia dei tarocchi</summary>
+    <p>I tarocchi nascono nell'Italia settentrionale a metà del Quattrocento, tra Milano, Ferrara e Bologna, come gioco di carte con una serie in più di figure trionfanti: i trionfi, oggi detti arcani maggiori. I più antichi mazzi conservati sono quelli commissionati dai Visconti e dagli Sforza. Il gioco passò in Francia e in Svizzera, dove prese forma il tipo marsigliese.</p>
+    <p>L'uso divinatorio ed esoterico è molto più tardo. Nel 1781 Antoine Court de Gébelin attribuì ai tarocchi un'origine egizia, ipotesi priva di basi storiche, e pochi anni dopo Etteilla ne fece uno strumento di cartomanzia. Nell'Ottocento Éliphas Lévi, poi Papus e Oswald Wirth li collegarono alla cabala e all'ermetismo, e nel 1909 il mazzo Rider-Waite-Smith diede la forma che oggi conoscono i più.</p>
+  </details>
+
+  <footer>
+    Immagini da Wikimedia Commons. Dominio pubblico: Rider-Waite-Smith (Pamela Colman Smith, 1909), Jean Dodal (circa 1701),
+    Renault (circa 1820), Lequart (Parigi), Oswald Wirth (1889). Nicolas Conver (1760): scansioni con licenza
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Yoav Ben-Dov: licenza
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>, attribuzione a Dr. Yoav Ben-Dov.
+    I tarocchi sono uno specchio per riflettere, non una sentenza.
+  </footer>
+</div>
+
+<div class="gal" id="gal" role="dialog" aria-modal="true" aria-label="Sfoglia il mazzo">
+  <div class="galin">
+    <div class="galhead">
+      <h2>I 22 arcani maggiori</h2>
+      <div class="chips" id="galtabs" role="group" aria-label="Scegli il mazzo"></div>
+      <button class="btn ghost small" id="galclose">Chiudi</button>
+    </div>
+    <p class="galstoria" id="galstoria"></p>
+    <div class="galbody">
+      <div class="galgrid" id="galgrid"></div>
+      <article class="galdetail" id="galdetail" aria-live="polite"></article>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="lb"><figure><img id="lbimg" alt=""><figcaption id="lbcap"></figcaption></figure></div>
+
+<script>
+"use strict";
+/* ============ dati ============ */
+const MARSIGLIA = ["matto","mago","papessa","imperatrice","imperatore","papa","amanti","carro","giustizia","eremita","ruota","forza","appeso","morte","temperanza","diavolo","torre","stella","luna","sole","giudizio","mondo"];
+const RWS_ORD   = ["matto","mago","papessa","imperatrice","imperatore","papa","amanti","carro","forza","eremita","ruota","giustizia","appeso","morte","temperanza","diavolo","torre","stella","luna","sole","giudizio","mondo"];
+const DECKS = [
+  { id: "rws", nome: "Rider-Waite-Smith", chip: "Waite", nota: "Londra 1909, il più diffuso", ord: RWS_ORD,
+    storia: "Disegnato da Pamela Colman Smith su indicazioni di Arthur Edward Waite e pubblicato a Londra da William Rider & Son nel 1909. Waite era vicino all'Ordine ermetico della Golden Dawn. Fu il primo mazzo a mostrare scene figurate anche negli arcani minori. Scambia l'ordine di Forza (8) e Giustizia (11) rispetto alla tradizione marsigliese." },
+  { id: "dodal", nome: "Marsiglia, Dodal", chip: "Dodal", nota: "Lione, inizio Settecento", ord: MARSIGLIA,
+    storia: "Jean Dodal era un cartaio di Lione attivo a inizio Settecento. Il suo mazzo, stampato con matrici di legno e colorato a mano con stampini, è uno dei più antichi tarocchi di tipo marsigliese giunti fino a noi. Le edizioni moderne lo usano spesso come modello." },
+  { id: "conver", nome: "Marsiglia, Conver", chip: "Conver", nota: "Marsiglia 1760", ord: MARSIGLIA,
+    storia: "Nicolas Conver, maestro cartaio di Marsiglia, firmò questo mazzo nel 1760. È il riferimento classico del Tarot de Marseille: la maggior parte delle edizioni novecentesche, a partire da quelle di Grimaud, discende da questo modello." },
+  { id: "bendov", nome: "Marsiglia, Ben-Dov", chip: "Ben-Dov", nota: "Restauro moderno", ord: MARSIGLIA,
+    storia: "Ricostruzione digitale moderna dello stile marsigliese settecentesco, opera di Yoav Ben-Dov, che ha ripulito e ridisegnato i contorni delle incisioni antiche. Non è un originale d'epoca, ma mostra come potevano apparire colori e tratti freschi di stampa." },
+  { id: "renault", nome: "Besançon, Renault", chip: "Renault", nota: "Besançon, circa 1820", ord: MARSIGLIA,
+    storia: "Il tipo di Besançon, diffuso nella Francia orientale e in Svizzera, sostituisce la Papessa con Giunone e il Papa con Giove, probabilmente per evitare le figure religiose. Questo mazzo è del cartaio Renault, attivo a Besançon intorno al 1820." },
+  { id: "lequart", nome: "Parigi, Lequart", chip: "Lequart", nota: "Parigi, Ottocento", ord: MARSIGLIA,
+    storia: "Mazzo del cartaio parigino Lequart, stampato nell'Ottocento secondo il modello marsigliese. Mostra la fase in cui i tarocchi erano ormai noti a Parigi anche come strumento di cartomanzia." },
+  { id: "wirth", nome: "Oswald Wirth", chip: "Wirth", nota: "Parigi 1889, esoterico", ord: MARSIGLIA,
+    storia: "Nel 1889 Oswald Wirth disegnò i soli 22 arcani maggiori su commissione di Stanislas de Guaita, come tarocchi esoterici: figure marsigliesi ridisegnate, con le lettere ebraiche e un simbolismo ermetico. Fu uno dei primi mazzi pensati per l'occultismo." },
+];
+const NOTE = {
+  matto: "È l'unico trionfo senza numero. Nel gioco originale corrisponde alla Scusa, che non vince e non perde. Nelle immagini antiche è un vagabondo con bastone e fagotto, spesso morso da un cane.",
+  mago: "In italiano è il Bagatto, in francese Le Bateleur: un giocoliere da fiera che mostra i suoi oggetti su un tavolino. Waite lo trasformò in mago con i quattro semi sul tavolo e il simbolo dell'infinito.",
+  papessa: "Nei mazzi milanesi del Quattrocento si identifica a volte con Suor Manfreda, la Maifreda da Pirovano condannata per eresia nel 1300, ma è un'ipotesi. Nei mazzi di Besançon è sostituita da Giunone.",
+  imperatrice: "Compagna dell'Imperatore nel gruppo delle figure di potere (Papessa, Imperatrice, Imperatore, Papa) che apre la serie dei trionfi. Porta scettro e scudo con l'aquila.",
+  imperatore: "Figura del potere temporale, con scettro, globo e scudo con l'aquila imperiale. Nelle liste antiche dei trionfi è il pari dell'autorità religiosa del Papa.",
+  papa: "Il Papa del Marsiglia ha il triplice scettro e due chierici ai piedi. Waite lo chiamò Gerofante. Nei mazzi di Besançon diventa Giove.",
+  amanti: "Nei mazzi più antichi è una coppia benedetta, forse un fidanzamento. Nel Marsiglia è un giovane tra due donne con Cupido che scocca la freccia, cioè la scelta. Nel Waite sono Adamo ed Eva.",
+  carro: "Richiama il trionfo romano, il corteo da cui i trionfi prendono il nome. Nel Marsiglia i cavalli sono due; Waite li sostituisce con due sfingi.",
+  giustizia: "È una delle quattro virtù cardinali, con Forza e Temperanza (manca la Prudenza). Ha spada e bilancia. Nel Marsiglia è l'arcano 8, nel Waite l'11.",
+  eremita: "Vecchio con lanterna e bastone. Negli antichi mazzi italiani era chiamato anche il Gobbo o il Tempo e portava una clessidra. In Francia è L'Hermite.",
+  ruota: "Illustra la Rota Fortunae, motivo medievale reso celebre da Boezio nella Consolazione della filosofia: figure che salgono e scendono sulla ruota del destino.",
+  forza: "Virtù cardinale: una donna doma un leone. Waite la mise all'8 e la Giustizia all'11, per ragioni astrologiche legate alla Golden Dawn.",
+  appeso: "L'uomo appeso per un piede rimanda alla pittura infamante, usata nell'Italia medievale per raffigurare i traditori. Solo più tardi è stato letto come sacrificio o sospensione.",
+  morte: "Nel Marsiglia questo arcano di solito non porta il nome: è l'arcano XIII senza titolo. Lo scheletro con la falce rimanda alla Danza macabra del tardo Medioevo.",
+  temperanza: "Virtù cardinale: un angelo travasa liquido da un vaso all'altro, immagine della giusta misura.",
+  diavolo: "Il demone alato domina due figure incatenate. È una delle immagini più vicine all'iconografia medievale dell'Inferno.",
+  torre: "In Francia è La Maison Dieu, la Casa di Dio: una torre colpita dal fulmine da cui cadono due figure. Alcune letture la collegano alla Torre di Babele.",
+  stella: "Una donna nuda versa acqua sotto una grande stella; il Marsiglia ne mostra otto in tutto. Nella tradizione cristiana ricorda la Speranza.",
+  luna: "Cani o lupi che ululano, due torri e una creatura d'acqua: nel Marsiglia un gambero, in altri mazzi uno scarabeo.",
+  sole: "Nel Marsiglia il Sole illumina due bambini; Waite lo cambia in un bambino a cavallo con una bandiera.",
+  giudizio: "Si ispira al Giudizio universale: un angelo suona la tromba e i morti risorgono dalle tombe.",
+  mondo: "Una figura danza dentro una corona, con quattro figure agli angoli: i simboli dei quattro evangelisti. Chiude la serie dei trionfi.",
+};
+const ALIAS = { renault: { papessa: "Giunone", papa: "Giove" } };
+const C = {
+  matto: ["Il Matto","inizio, libertà, spontaneità","Un nuovo inizio, un salto nel vuoto fatto con fiducia. Leggerezza, spirito d'avventura, apertura all'imprevisto.","Imprudenza, ingenuità, scelte irriflesse. Paura di partire o, al contrario, leggerezza che diventa incoscienza."],
+  mago: ["Il Mago","volontà, abilità, iniziativa","Hai gli strumenti per agire: talento, comunicazione, capacità di trasformare l'idea in realtà.","Talento sprecato, manipolazione, inganno o progetti che restano sulla carta."],
+  papessa: ["La Papessa","intuizione, segreto, interiorità","Ascolta la voce interiore. Conoscenza nascosta, silenzio fertile, attesa e discrezione.","Segreti che pesano, intuizione ignorata, chiusura o informazioni taciute."],
+  imperatrice: ["L'Imperatrice","fertilità, abbondanza, cura","Creatività, nutrimento, sensualità, crescita concreta. Un periodo fecondo e accogliente.","Dipendenza, soffocamento, blocco creativo o trascuratezza di sé e degli altri."],
+  imperatore: ["L'Imperatore","struttura, autorità, stabilità","Ordine, solidità, leadership e protezione. Serve disciplina e un piano chiaro.","Rigidità, autoritarismo, controllo eccessivo o, al contrario, mancanza di regole."],
+  papa: ["Il Papa","tradizione, insegnamento, valori","Guida, consiglio di un maestro, rispetto delle regole condivise e dei valori.","Dogmatismo, conformismo, ribellione sterile o consigli poco affidabili."],
+  amanti: ["Gli Amanti","scelta, amore, armonia","Un bivio che coinvolge il cuore e i valori. Unione, attrazione, coerenza tra desiderio e scelta.","Indecisione, squilibrio nella relazione, scelta rimandata o fatta per le ragioni sbagliate."],
+  carro: ["Il Carro","vittoria, determinazione, movimento","Successo ottenuto con controllo e determinazione. Direzione chiara, avanzamento.","Perdita di rotta, aggressività, forze contrastanti non governate, ostacoli e ritardi."],
+  giustizia: ["La Giustizia","equilibrio, verità, causa-effetto","Equità e responsabilità. Ogni azione ha conseguenze: decisioni lucide, questioni legali risolte.","Ingiustizia, parzialità, evitare le proprie responsabilità, squilibrio."],
+  eremita: ["L'Eremita","ricerca, saggezza, solitudine","Momento di ritiro e riflessione. Una luce interiore che guida; maturità e consapevolezza.","Isolamento eccessivo, chiusura, rifiuto di consigli o paura di stare con se stessi."],
+  ruota: ["La Ruota della Fortuna","ciclo, destino, svolta","Una svolta favorevole, il ciclo che gira. Accetta il cambiamento e cogli l'occasione.","Battuta d'arresto, sfortuna passeggera, resistenza al cambiamento, ciclo che si ripete."],
+  forza: ["La Forza","coraggio, pazienza, dominio di sé","Forza gentile: autocontrollo, compassione, resilienza. Si vince con dolcezza, non con la violenza.","Insicurezza, scoppi d'ira, energia dispersa, dubbio su se stessi."],
+  appeso: ["L'Appeso","sospensione, sacrificio, nuovo sguardo","Pausa necessaria, cambio di prospettiva, resa consapevole. Si guadagna lasciando andare.","Stallo inutile, sacrificio vano, resistenza a lasciar andare, vittimismo."],
+  morte: ["La Morte","fine, trasformazione, rinascita","Non morte fisica ma chiusura di un ciclo. Taglio netto che libera spazio al nuovo.","Paura del cambiamento, attaccamento a ciò che è finito, trasformazione lenta e dolorosa."],
+  temperanza: ["La Temperanza","equilibrio, moderazione, guarigione","Armonia, pazienza, giusta misura. Integrazione di opposti, recupero e dialogo.","Eccessi, squilibrio, fretta, mancanza di misura o di visione a lungo termine."],
+  diavolo: ["Il Diavolo","attaccamento, istinto, ombra","Legami che incatenano: passioni, dipendenze, materialismo. Spesso la catena è allentata e si può uscire.","Liberazione, presa di coscienza, rottura di un vincolo, ma anche ricaduta nelle vecchie abitudini."],
+  torre: ["La Torre","crollo, rivelazione, liberazione","Crollo improvviso di ciò che era costruito su basi false. Shock che porta verità e libertà.","Disastro evitato o rimandato, paura del crollo, cambiamento imposto che si subisce."],
+  stella: ["La Stella","speranza, ispirazione, guarigione","Fiducia nel futuro, serenità dopo la tempesta, ispirazione e rinnovamento.","Sfiducia, scoraggiamento, speranze disilluse, perdita di orientamento."],
+  luna: ["La Luna","illusione, inconscio, paura","Ambiguità, sogni, intuizioni confuse. Non tutto è come appare: procedi con cautela.","Il velo si solleva: chiarezza, paure superate; oppure ansia e confusione che persistono."],
+  sole: ["Il Sole","gioia, successo, vitalità","Luce, felicità, chiarezza, successo e buona salute. Un esito positivo e visibile.","Gioia offuscata, ottimismo eccessivo, successo ritardato ma non negato."],
+  giudizio: ["Il Giudizio","risveglio, chiamata, bilancio","Rinascita, resa dei conti con il passato, una chiamata a cambiare vita. Perdono e consapevolezza.","Autocritica eccessiva, dubbi, rifiuto di ascoltare la chiamata, rimpianti."],
+  mondo: ["Il Mondo","completamento, realizzazione, integrazione","Un ciclo si compie con successo. Realizzazione, pienezza, viaggio concluso.","Incompiutezza, ritardi nel traguardo, manca l'ultimo passo per chiudere il cerchio."],
+};
+const SI = new Set(["matto","mago","imperatrice","imperatore","amanti","carro","giustizia","ruota","forza","temperanza","stella","sole","mondo"]);
+const NO = new Set(["papessa","papa","eremita","appeso","morte","diavolo","torre"]);
+
+/* Layout: tavola larga 100 unità, alta H; ogni posizione è [x, y, rotazione, ordine-z]. cw = larghezza carta. */
+const ring = (n, cx, cy, rx, ry) => Array.from({ length: n }, (_, i) => {
+  const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
+  return [cx + rx * Math.cos(a), cy + ry * Math.sin(a), 0, 0];
+});
+const SPREADS = [
+  { id: "una-carta", nome: "Carta del giorno", descr: "Il consiglio o il tema della giornata. Una risposta rapida.",
+    pos: ["Il messaggio del momento"], H: 100, cw: 36, p: [[50,50,0,0]] },
+  { id: "si-no", nome: "Sì / No", descr: "Risposta a una domanda chiusa. Il verdetto nasce dalla carta e dal suo verso.",
+    pos: ["La risposta"], H: 100, cw: 36, p: [[50,50,0,0]] },
+  { id: "tre-carte", nome: "Passato, presente, futuro", descr: "Lo stendimento classico: da dove vieni, dove sei, dove stai andando.",
+    pos: ["Passato","Presente","Futuro"], H: 66, cw: 28, p: [[17,33,0,0],[50,33,0,0],[83,33,0,0]] },
+  { id: "mente-corpo-spirito", nome: "Mente, corpo, spirito", descr: "Fotografia dello stato interiore su tre piani.",
+    pos: ["Mente","Corpo","Spirito"], H: 66, cw: 28, p: [[17,33,0,0],[50,33,0,0],[83,33,0,0]] },
+  { id: "situazione-ostacolo-consiglio", nome: "Situazione, ostacolo, consiglio", descr: "Per una questione concreta: cosa accade, cosa blocca, come agire.",
+    pos: ["La situazione","L'ostacolo","Il consiglio"], H: 66, cw: 28, p: [[17,33,0,0],[50,33,0,0],[83,33,0,0]] },
+  { id: "relazione", nome: "Relazione", descr: "Per rapporti di coppia, amicizia o lavoro.",
+    pos: ["Tu","L'altra persona","La natura del legame","Cosa ostacola","Evoluzione possibile"],
+    H: 105, cw: 25, p: [[17,26,0,0],[83,26,0,0],[50,26,0,0],[30,77,0,0],[70,77,0,0]] },
+  { id: "bivio", nome: "Scelta, il bivio", descr: "Per decidere tra due strade.",
+    pos: ["Il punto di partenza","Strada A: sviluppo","Strada A: esito","Strada B: sviluppo","Strada B: esito"],
+    H: 128, cw: 22, p: [[50,22,0,0],[24,62,0,0],[24,103,0,0],[76,62,0,0],[76,103,0,0]] },
+  { id: "ferro-di-cavallo", nome: "Ferro di cavallo", descr: "Panoramica di una situazione, con influenze esterne e risultato.",
+    pos: ["Passato","Presente","Futuro prossimo","Il consultante","L'ambiente, gli altri","Ostacoli","Esito finale"],
+    H: 100, cw: 18, p: [[12,18,0,0],[9,47,0,0],[23,75,0,0],[50,85,0,0],[77,75,0,0],[91,47,0,0],[88,18,0,0]] },
+  { id: "croce-celtica", nome: "Croce Celtica", descr: "Il più celebre stendimento: analisi profonda di una questione.",
+    pos: ["Il presente: il cuore della questione","L'ostacolo che incrocia","La base: radici e inconscio","Il passato recente","La corona: obiettivo cosciente","Il futuro prossimo","Il consultante","L'ambiente: influenze esterne","Speranze e timori","Esito finale"],
+    H: 132, cw: 17, p: [[36,66,0,0],[36,66,90,1],[36,98,0,0],[13,66,0,0],[36,34,0,0],[59,66,0,0],[85,114,0,0],[85,82,0,0],[85,50,0,0],[85,18,0,0]] },
+  { id: "ruota-dell-anno", nome: "Ruota dell'anno", descr: "Una carta per ciascun mese a venire.",
+    pos: ["Mese 1","Mese 2","Mese 3","Mese 4","Mese 5","Mese 6","Mese 7","Mese 8","Mese 9","Mese 10","Mese 11","Mese 12"],
+    H: 100, cw: 11.5, p: ring(12, 50, 50, 39, 38) },
+];
+
+/* ============ stato ============ */
+const $ = (s) => document.querySelector(s);
+const st = { deck: "rws", spread: SPREADS[2], rov: true, q: "", cards: [], step: -1, busy: false, auto: false, timer: 0 };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+const img = (key) => `img/${st.deck}/${key}.jpg`;
+const deckInfo = () => DECKS.find((d) => d.id === st.deck);
+const ROMANI = ["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+const numero = (key) => ROMANI[deckInfo().ord.indexOf(key)];
+
+function rnd(n) { const b = new Uint32Array(1); const lim = Math.floor(2 ** 32 / n) * n; do crypto.getRandomValues(b); while (b[0] >= lim); return b[0] % n; }
+function estrai(n, rov) {
+  const m = MARSIGLIA.slice();
+  for (let i = m.length - 1; i > 0; i--) { const j = rnd(i + 1); [m[i], m[j]] = [m[j], m[i]]; }
+  return m.slice(0, n).map((key) => ({ key, rov: rov && rnd(2) === 1 }));
+}
+function verdetto(key, rov) {
+  let b;
+  if (SI.has(key)) b = 1; else if (NO.has(key)) b = -1;
+  else return "FORSE. La situazione non è ancora chiara: riformula la domanda.";
+  return ((b > 0) !== rov ? "SÌ" : "NO") + (rov ? ", con riserva." : ".");
+}
+function sintesi(cards) {
+  const n = cards.length, rov = cards.filter((c) => c.rov).length;
+  const has = (set) => set.filter((k) => cards.some((c) => c.key === k));
+  const nomi = (l) => l.map((k) => C[k][0]).join(", ");
+  const out = [];
+  if (rov === 0) out.push("Le energie scorrono liberamente: nessuna carta rovesciata.");
+  else if (rov * 2 > n) out.push(`${rov} carte su ${n} sono rovesciate: energie bloccate o interiorizzate, momento di revisione più che di azione.`);
+  else out.push(`${rov} carte su ${n} sono rovesciate: alcuni nodi da sciogliere.`);
+  const t = has(["ruota","morte","torre","giudizio"]);
+  if (t.length) out.push(`Arcani di trasformazione (${nomi(t)}): grandi cambiamenti all'orizzonte.`);
+  const p = has(["imperatrice","temperanza","stella","sole","mondo"]);
+  if (p.length >= 2) out.push(`Diversi arcani luminosi (${nomi(p)}): prospettiva favorevole.`);
+  const o = has(["eremita","appeso","diavolo","luna"]);
+  if (o.length >= 2) out.push(`Arcani d'ombra e introspezione (${nomi(o)}): serve lavoro interiore prima di agire.`);
+  return out;
+}
+
+/* ============ impostazione ============ */
+function buildSetup() {
+  $("#decks").innerHTML = DECKS.map((d) => `
+    <label class="deckopt"><input type="radio" name="deck" value="${d.id}" ${d.id === st.deck ? "checked" : ""}>
+      <img src="img/${d.id}/sole.jpg" alt=""><span><b>${d.nome}</b><small>${d.nota}</small></span></label>`).join("");
+  $("#spread").innerHTML = SPREADS.map((s, i) => `<option value="${i}">${s.nome} (${s.pos.length})</option>`).join("");
+  $("#spread").value = SPREADS.indexOf(st.spread);
+  $("#descr").textContent = st.spread.descr;
+  $("#chips").innerHTML = DECKS.map((d) => `<button class="chip" data-d="${d.id}" aria-pressed="${d.id === st.deck}">${d.chip}</button>`).join("");
+  $("#pile").innerHTML = '<div class="pc"><div class="back"></div></div>'.repeat(5);
+}
+$("#decks").addEventListener("change", (e) => setDeck(e.target.value));
+$("#chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setDeck(b.dataset.d); });
+$("#spread").addEventListener("change", (e) => { st.spread = SPREADS[+e.target.value]; $("#descr").textContent = st.spread.descr; });
+
+function setDeck(id) {
+  st.deck = id;
+  document.querySelectorAll('input[name="deck"]').forEach((r) => (r.checked = r.value === id));
+  document.querySelectorAll("#chips .chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.d === id));
+  // aggiorna le immagini già sul tavolo
+  document.querySelectorAll("[data-key]").forEach((el) => { el.src = img(el.dataset.key); });
+  document.querySelectorAll(".entry [data-num]").forEach((el) => { el.textContent = numero(el.dataset.num); });
+  if ($("#gal").classList.contains("on")) buildGal();
+}
+
+/* ============ sfoglia il mazzo ============ */
+let galKey = "matto", galRev = false;
+function buildGal() {
+  $("#galtabs").innerHTML = DECKS.map((d) => `<button class="chip" data-d="${d.id}" aria-pressed="${d.id === st.deck}">${d.chip}</button>`).join("");
+  $("#galstoria").innerHTML = `<b>${deckInfo().nome}</b> · ${deckInfo().nota}. ${deckInfo().storia}`;
+  $("#galgrid").innerHTML = deckInfo().ord.map((k) => `
+    <button class="gc" data-k="${k}" aria-current="${k === galKey}" aria-label="${numero(k)}, ${C[k][0]}">
+      <img src="${img(k)}" alt="" loading="lazy"><span>${numero(k)} · ${C[k][0].replace(/^(Il|La|L'|Gli) ?/, "")}</span></button>`).join("");
+  showGal(galKey);
+}
+function showGal(k) {
+  galKey = k;
+  const ord = deckInfo().ord, i = ord.indexOf(k), [nome, kw, d, r] = C[k];
+  document.querySelectorAll(".gc").forEach((b) => b.setAttribute("aria-current", b.dataset.k === k));
+  $("#galdetail").innerHTML = `
+    <img class="pic ${galRev ? "rev" : ""}" id="galpic" src="${img(k)}" alt="${nome}" title="Clicca per ingrandire">
+    <h3>${numero(k)} · ${nome}${ALIAS[st.deck]?.[k] ? ` <small>(qui: ${ALIAS[st.deck][k]})</small>` : ""}</h3>
+    <p class="kw">${kw}</p>
+    <h4>DRITTA</h4><p>${d}</p>
+    <h4>ROVESCIATA</h4><p>${r}</p>
+    <h4>NOTA STORICA</h4><p>${NOTE[k]}</p>
+    <div class="nav">
+      <button class="btn ghost small" id="galprev" aria-label="Carta precedente">‹ Precedente</button>
+      <button class="btn ghost small" id="galnext" aria-label="Carta successiva">Successiva ›</button>
+      <button class="btn ghost small" id="galflip" aria-pressed="${galRev}">${galRev ? "Vedi dritta" : "Vedi rovesciata"}</button>
+    </div>`;
+  const go = (n) => showGal(ord[(i + n + ord.length) % ord.length]);
+  $("#galprev").onclick = () => go(-1);
+  $("#galnext").onclick = () => go(1);
+  $("#galflip").onclick = () => { galRev = !galRev; showGal(k); };
+  $("#galpic").onclick = () => { $("#lbimg").src = img(k); $("#lbimg").className = galRev ? "rev" : ""; $("#lbcap").textContent = `${numero(k)} · ${nome}${galRev ? " (rovesciata)" : ""}`; $("#lb").classList.add("on"); };
+}
+function apriGal() { $("#gal").classList.add("on"); document.body.style.overflow = "hidden"; buildGal(); $("#galclose").focus(); }
+function chiudiGal() { $("#gal").classList.remove("on"); document.body.style.overflow = ""; }
+$("#galtabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setDeck(b.dataset.d); });
+$("#galgrid").addEventListener("click", (e) => { const b = e.target.closest(".gc"); if (b) showGal(b.dataset.k); });
+$("#galclose").addEventListener("click", chiudiGal);
+$("#sfoglia").addEventListener("click", apriGal);
+$("#sfoglia2").addEventListener("click", apriGal);
+
+/* ============ tavolo ============ */
+function buildBoard() {
+  const { H, cw, p } = st.spread;
+  const board = $("#board");
+  board.style.aspectRatio = `100 / ${H}`;
+  board.innerHTML = p.map(([x, y, rot, z], i) => `
+    <div class="slot" data-n="${i + 1}" data-sp="${z}" style="left:${x}%;top:${(y / H) * 100}%;width:${cw}%">
+      <div class="fly"><div class="rot" style="transform:rotate(${rot}deg)"><div class="flip">
+        <div class="back"></div>
+        <div class="face" role="button" tabindex="0" aria-label="Ingrandisci la carta ${i + 1}"></div>
+      </div></div></div>
+    </div>`).join("");
+  $("#dots").innerHTML = p.map(() => "<i></i>").join("");
+}
+
+function renderLog() {
+  const q = st.q ? `<p class="q">«${esc(st.q)}»</p>` : "";
+  $("#log").innerHTML = `<h2>${st.spread.nome}</h2>${q}<div id="entries"></div><p class="empty" id="empty">Gira la prima carta per cominciare la lettura.</p>`;
+}
+function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function setProgress() {
+  const n = st.spread.pos.length, done = Math.max(0, st.step + 1);
+  const fine = st.step >= n;
+  $("#plabel").textContent = fine ? "Lettura completa" : `Carta ${Math.min(done + 1, n)} di ${n}`;
+  document.querySelectorAll("#dots i").forEach((d, i) => d.classList.toggle("on", i < Math.min(done, n)));
+  const nx = $("#next");
+  nx.disabled = st.busy || fine;
+  nx.textContent = st.step === n - 1 ? "Mostra la sintesi" : st.step < 0 ? "Gira la prima carta" : "Gira la prossima carta";
+  if (fine) nx.textContent = "Lettura conclusa";
+}
+
+async function iniziaLettura() {
+  clearTimeout(st.timer);
+  st.q = $("#q").value.trim();
+  st.rov = $("#rov").checked;
+  st.cards = estrai(st.spread.pos.length, st.rov);
+  st.step = -1; st.busy = true;
+  $("#setup").classList.add("collapsed");
+  $("#table").classList.add("on");
+  buildBoard(); renderLog(); setProgress();
+  st.cards.forEach((c) => { const i = new Image(); i.src = img(c.key); }); // precarica
+  const pile = $("#pile");
+  pile.classList.remove("shuffling"); void pile.offsetWidth; pile.classList.add("shuffling");
+  $("#table").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  await wait(1600);
+  pile.classList.remove("shuffling");
+  st.busy = false; setProgress();
+  $("#next").focus({ preventScroll: true });
+}
+
+async function avanti() {
+  if (st.busy) return;
+  const n = st.spread.pos.length;
+  if (st.step >= n) return;
+  st.busy = true; setProgress();
+  const i = st.step + 1;
+
+  if (i === n) { // sintesi finale
+    st.step = i;
+    document.querySelectorAll(".slot.cur").forEach((s) => s.classList.remove("cur"));
+    document.querySelectorAll(".entry.cur").forEach((s) => s.classList.remove("cur"));
+    const righe = sintesi(st.cards);
+    const el = document.createElement("div"); el.className = "synth";
+    el.innerHTML = `<h3>Sintesi</h3>${righe.map((r) => `<p>${esc(r)}</p>`).join("")}<p><i>I tarocchi offrono uno specchio per riflettere, non una sentenza.</i></p>`;
+    $("#entries").appendChild(el);
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+    st.busy = false; setProgress(); return;
+  }
+
+  const c = st.cards[i];
+  const slot = document.querySelectorAll(".slot")[i];
+  document.querySelectorAll(".slot.cur").forEach((s) => s.classList.remove("cur"));
+  document.querySelectorAll(".entry.cur").forEach((s) => s.classList.remove("cur"));
+  slot.classList.add("cur");
+  const face = slot.querySelector(".face");
+  face.classList.toggle("rev", c.rov);
+  face.innerHTML = `<img data-key="${c.key}" src="${img(c.key)}" alt="${C[c.key][0]}${c.rov ? ", rovesciata" : ""}">`;
+
+  // la carta vola dal mazzo alla sua posizione
+  const fly = slot.querySelector(".fly");
+  const pr = $("#pile").getBoundingClientRect(), sr = slot.getBoundingClientRect();
+  const dx = pr.left + pr.width / 2 - (sr.left + sr.width / 2);
+  const dy = pr.top + pr.height / 2 - (sr.top + sr.height / 2);
+  fly.style.transition = "none";
+  fly.style.transform = `translate(${dx}px, ${dy}px) scale(${pr.width / sr.width}) rotate(-10deg)`;
+  slot.classList.add("dealt");
+  void fly.offsetWidth;
+  fly.style.transition = ""; fly.style.transform = "";
+  await wait(780);
+  slot.classList.add("flipped");
+  await wait(900);
+
+  // il registro si scrive
+  const [nome, kw, dritto, rov] = C[c.key];
+  document.getElementById("empty")?.remove();
+  const e = document.createElement("article"); e.className = "entry cur"; e.dataset.i = i;
+  e.innerHTML = `
+    <img data-key="${c.key}" src="${img(c.key)}" class="${c.rov ? "rev" : ""}" alt="${nome}">
+    <div><p class="pos">${i + 1}. ${esc(st.spread.pos[i])}</p>
+      <h3><span data-num="${c.key}">${numero(c.key)}</span> · ${nome} <small>${c.rov ? "rovesciata" : "dritta"}</small></h3>
+      <p class="kw">${kw}</p><p class="t">${c.rov ? rov : dritto}</p>
+      <details><summary>Nota storica</summary><p>${NOTE[c.key]}</p></details>
+      ${st.spread.id === "si-no" ? `<p class="verdict">${verdetto(c.key, c.rov)}</p>` : ""}
+    </div>`;
+  $("#entries").appendChild(e);
+  e.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  st.step = i; st.busy = false; setProgress();
+  if (st.auto) st.timer = setTimeout(avanti, 3200);
+}
+
+function toggleAuto() {
+  st.auto = !st.auto;
+  $("#auto").setAttribute("aria-pressed", st.auto);
+  $("#auto").textContent = st.auto ? "Automatico: attivo" : "Automatico";
+  clearTimeout(st.timer);
+  if (st.auto && !st.busy) st.timer = setTimeout(avanti, 600);
+}
+function nuova() {
+  clearTimeout(st.timer); st.auto = false;
+  $("#auto").setAttribute("aria-pressed", false); $("#auto").textContent = "Automatico";
+  $("#table").classList.remove("on");
+  $("#setup").classList.remove("collapsed");
+  $("#setup").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ingrandimento */
+function zoom(key, rov) {
+  $("#lbimg").src = img(key); $("#lbimg").className = rov ? "rev" : "";
+  $("#lbcap").textContent = `${numero(key)} · ${C[key][0]}${rov ? " (rovesciata)" : ""}`;
+  $("#lb").classList.add("on");
+}
+$("#lb").addEventListener("click", () => $("#lb").classList.remove("on"));
+document.addEventListener("click", (e) => {
+  const f = e.target.closest(".face"); const en = e.target.closest(".entry img");
+  if (f && f.querySelector("img")) { const i = [...document.querySelectorAll(".slot")].indexOf(f.closest(".slot")); zoom(st.cards[i].key, st.cards[i].rov); }
+  else if (en) { const i = +en.closest(".entry").dataset.i; zoom(st.cards[i].key, st.cards[i].rov); }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { if ($("#lb").classList.contains("on")) $("#lb").classList.remove("on"); else chiudiGal(); }
+  if ($("#gal").classList.contains("on")) {
+    if (e.key === "ArrowRight") $("#galnext")?.click();
+    if (e.key === "ArrowLeft") $("#galprev")?.click();
+    return;
+  }
+  if (!$("#table").classList.contains("on") || /^(TEXTAREA|SELECT|INPUT|BUTTON)$/.test(document.activeElement.tagName)) return;
+  if (e.key === " " || e.key === "ArrowRight") { e.preventDefault(); avanti(); }
+});
+
+$("#start").addEventListener("click", iniziaLettura);
+$("#next").addEventListener("click", avanti);
+$("#auto").addEventListener("click", toggleAuto);
+$("#again").addEventListener("click", nuova);
+buildSetup();
+</script>
+</body>
+</html>

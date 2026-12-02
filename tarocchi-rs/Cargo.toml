@@ -1,0 +1,12 @@
+[package]
+name = "tarocchi"
+version = "0.1.0"
+edition = "2021"
+description = "Lettura dei Tarocchi: Arcani Maggiori, con gli stendimenti piu' noti"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
