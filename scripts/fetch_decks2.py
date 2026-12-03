@@ -1,6 +1,6 @@
 import io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from PIL import Image
-UA="tarocchi-demo/1.0"; OUT=sys.argv[1]
+UA="tarocchi/1.0 (https://github.com/pakkio/tarocchi)"; OUT=sys.argv[1]
 KEYS=["matto","mago","papessa","imperatrice","imperatore","papa","amanti","carro","giustizia","eremita","ruota","forza","appeso","morte","temperanza","diavolo","torre","stella","luna","sole","giudizio","mondo"]
 WIRTH=[7,33,35,37,39,41,43,21,23,25,27,29,31,9,11,13,15,17,19,1,3,5]
 WP='Jeu de tarot kabbalistique dit "des imagiers du Moyen-Age" - jeu de cartes, estampe - Oswald Wirth - btv1b105110785 (%02d of 44).jpg'
