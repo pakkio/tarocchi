@@ -11,11 +11,11 @@ DECKS={
  "lequart":lambda i: "File:TT Tarot.png" if i==0 else f"File:T{i} Tarot.png",
 }
 def retry(fn,*a):
-    for n in range(8):
+    for n in range(12):
         try: return fn(*a)
         except urllib.error.HTTPError as e:
             if e.code!=429: raise
-            time.sleep(5*(n+1))
+            w=int(e.headers.get("retry-after") or 60)+15; print("429, attendo",w,"s",flush=True); time.sleep(w)
     raise SystemExit("429")
 def api(title):
     q=urllib.parse.urlencode({"action":"query","titles":title,"prop":"imageinfo","iiprop":"url","iiurlwidth":"420","format":"json"})
@@ -33,6 +33,6 @@ for deck in only:
     for i,k in enumerate(KEYS):
         dst=f"{OUT}/{deck}/{k}.jpg"
         if os.path.exists(dst): continue
-        url=retry(api,DECKS[deck](i)); time.sleep(1.2)
-        retry(get,url,dst); time.sleep(1.2)
+        url=retry(api,DECKS[deck](i)); time.sleep(6)
+        retry(get,url,dst); print(deck,k,flush=True); time.sleep(6)
     print(deck,"ok",flush=True)

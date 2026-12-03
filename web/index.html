@@ -156,6 +156,9 @@ textarea { resize: vertical; min-height: 66px; }
 .synth { padding: 16px 0 14px; animation: rise .8s ease both; }
 .synth h3 { color: var(--wine); font-size: 18px; margin-bottom: 6px; }
 .synth p { margin: 0 0 8px; }
+.synth h4 { font-family: var(--display); font-weight: 400; font-size: 13px; letter-spacing: .08em; color: var(--wine); margin: 14px 0 4px; text-transform: uppercase; }
+.entry details p { margin: 6px 0 0; font-size: 15px; }
+.storia h3 { font-family: var(--display); font-weight: 400; color: var(--gold); font-size: 17px; letter-spacing: .05em; margin: 18px 0 0; }
 .empty { padding: 18px 0; font-style: italic; opacity: .7; }
 
 .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.82); display: none; place-items: center; z-index: 50; padding: 16px; cursor: zoom-out; }
@@ -164,6 +167,8 @@ textarea { resize: vertical; min-height: 66px; }
 .lightbox img { max-height: 82vh; max-width: 90vw; box-shadow: 0 10px 40px #000; }
 .lightbox img.rev { transform: rotate(180deg); }
 .lightbox figcaption { margin-top: 10px; font-family: var(--display); font-size: 20px; }
+.deckopt.off { opacity: .45; cursor: not-allowed; }
+.chip:disabled { opacity: .4; cursor: not-allowed; }
 .storia { margin: 28px auto 0; max-width: 760px; }
 .storia summary { cursor: pointer; font-family: var(--display); letter-spacing: .06em; color: var(--gold); }
 .storia p { margin: 10px 0 0; }
@@ -258,8 +263,16 @@ footer a { color: var(--gold); }
 
   <details class="storia">
     <summary>Un po' di storia dei tarocchi</summary>
-    <p>I tarocchi nascono nell'Italia settentrionale a metà del Quattrocento, tra Milano, Ferrara e Bologna, come gioco di carte con una serie in più di figure trionfanti: i trionfi, oggi detti arcani maggiori. I più antichi mazzi conservati sono quelli commissionati dai Visconti e dagli Sforza. Il gioco passò in Francia e in Svizzera, dove prese forma il tipo marsigliese.</p>
-    <p>L'uso divinatorio ed esoterico è molto più tardo. Nel 1781 Antoine Court de Gébelin attribuì ai tarocchi un'origine egizia, ipotesi priva di basi storiche, e pochi anni dopo Etteilla ne fece uno strumento di cartomanzia. Nell'Ottocento Éliphas Lévi, poi Papus e Oswald Wirth li collegarono alla cabala e all'ermetismo, e nel 1909 il mazzo Rider-Waite-Smith diede la forma che oggi conoscono i più.</p>
+    <h3>Un gioco di corte</h3>
+    <p>Le carte da gioco arrivano in Europa dal mondo mamelucco verso il 1370, con quattro semi: coppe, denari, spade e bastoni. I tarocchi nascono come variante di questo mazzo nell'Italia settentrionale, nella prima metà del Quattrocento, nelle corti dei Visconti a Milano, degli Este a Ferrara e nell'ambiente di Bologna. Alle quattro serie si aggiunge una quinta serie di figure allegoriche che vincono sulle altre carte: i <i>trionfi</i>. I documenti parlano di «carte da trionfi» già nel 1440 a Firenze e nel 1442 nei registri della corte estense. Il nome «tarocchi» compare solo all'inizio del Cinquecento, a Ferrara, e la sua origine resta incerta.</p>
+    <p>Un precedente interessante è il mazzo di dei pagani che Marziano da Tortona descrisse per Filippo Maria Visconti negli anni Venti del Quattrocento: un gioco con figure di divinità che fungevano da carte superiori. I più antichi tarocchi conservati sono i mazzi miniati per i Visconti e gli Sforza, attribuiti alla bottega di Bonifacio Bembo, oggi divisi tra la Pierpont Morgan Library di New York, l'Accademia Carrara di Bergamo e la Yale University. Al mazzo Visconti-Sforza più completo mancano quattro carte, tra cui proprio il Diavolo e la Torre.</p>
+    <p>Gli italiani giocavano con regole simili al bridge di oggi: si prendono le mani, i trionfi battono le carte dei semi, e ogni carta vale punti. L'ordine dei trionfi non era lo stesso ovunque. Lo storico Michael Dummett ha distinto tre famiglie: un ordine meridionale (Bologna e Firenze), uno di Ferrara e uno milanese, da cui discende quello marsigliese. Il gioco si gioca ancora oggi: il Tarocchino bolognese, i tarocchi piemontesi e siciliani, il Tarot francese e il Tarock austriaco e ungherese.</p>
+    <h3>Il modello di Marsiglia</h3>
+    <p>Con le guerre d'Italia e l'occupazione francese di Milano, dal 1499, il gioco passò in Francia e in Svizzera. Lì, tra Seicento e Settecento, i cartai di Lione, Marsiglia, Digione e Besançon fissarono un modello stampato con matrici di legno e colorato a stampino: il cosiddetto Tarot de Marseille, nome dato solo nell'Ottocento. Ha 78 carte, con i trionfi numerati in cifre romane e il Matto senza numero. È questo modello, e non i mazzi miniati delle corti, ad aver trasmesso le figure fino a oggi.</p>
+    <h3>La nascita dei tarocchi esoterici</h3>
+    <p>Per tre secoli i tarocchi furono soprattutto un gioco. Nel 1781 il pastore protestante Antoine Court de Gébelin, nell'ottavo volume del suo <i>Le Monde primitif</i>, sostenne che fossero il libro perduto del dio egizio Thot, sopravvissuto in forma di gioco. Nello stesso volume il conte de Mellet collegò i 22 trionfi alle 22 lettere dell'alfabeto ebraico. Non c'era alcuna base storica: i geroglifici sarebbero stati decifrati da Champollion solo nel 1822. Ma l'idea ebbe un successo enorme.</p>
+    <p>Pochi anni dopo il cartomante parigino Jean-Baptiste Alliette, che si firmava Etteilla, pubblicò il primo mazzo pensato apposta per la divinazione, con significati diritti e rovesciati. Nell'Ottocento Éliphas Lévi, con <i>Dogme et rituel de la haute magie</i> (1854–1856), fece dei tarocchi la chiave della cabala e della magia. Da lui discendono Papus (<i>Le Tarot des Bohémiens</i>, 1889), Oswald Wirth e, in Inghilterra, l'Ordine ermetico della Golden Dawn, fondato nel 1888, che associò a ogni arcano una lettera ebraica, un pianeta o un segno zodiacale.</p>
+    <p>Due mazzi nati da quell'ambiente dominano ancora la pratica: il Rider-Waite-Smith (1909) e il Thoth di Aleister Crowley, dipinto da Frieda Harris tra il 1938 e il 1943. Lo studio storico serio dei tarocchi come gioco cominciò solo nel 1980, con <i>The Game of Tarot</i> di Michael Dummett, che ha separato la storia documentata dai miti esoterici.</p>
   </details>
 
   <footer>
@@ -295,43 +308,134 @@ const MARSIGLIA = ["matto","mago","papessa","imperatrice","imperatore","papa","a
 const RWS_ORD   = ["matto","mago","papessa","imperatrice","imperatore","papa","amanti","carro","forza","eremita","ruota","giustizia","appeso","morte","temperanza","diavolo","torre","stella","luna","sole","giudizio","mondo"];
 const DECKS = [
   { id: "rws", nome: "Rider-Waite-Smith", chip: "Waite", nota: "Londra 1909, il più diffuso", ord: RWS_ORD,
-    storia: "Disegnato da Pamela Colman Smith su indicazioni di Arthur Edward Waite e pubblicato a Londra da William Rider & Son nel 1909. Waite era vicino all'Ordine ermetico della Golden Dawn. Fu il primo mazzo a mostrare scene figurate anche negli arcani minori. Scambia l'ordine di Forza (8) e Giustizia (11) rispetto alla tradizione marsigliese." },
+    storia: "Disegnato da Pamela Colman Smith su indicazioni di Arthur Edward Waite e pubblicato a Londra da William Rider & Son nel dicembre 1909; l'anno dopo Waite ne spiegò il simbolismo in <i>The Pictorial Key to the Tarot</i>. Entrambi venivano dall'Ordine ermetico della Golden Dawn, e il mazzo ne traduce le idee in immagini: lettere e segni zodiacali restano impliciti, ma guidano molte scelte. Fu il primo mazzo diffuso a mostrare scene figurate anche nei 56 arcani minori, cosa che lo rese facile da leggere per chi non conosceva il sistema; per alcune scene Smith si ispirò alle fotografie del mazzo Sola Busca, un tarocco ferrarese del 1490 circa. Smith fu pagata pochissimo e per decenni il mazzo portò solo il nome di Waite: «Rider-Waite-Smith» è la formula moderna che le rende merito. Scambia Forza (8) e Giustizia (11) rispetto alla tradizione marsigliese, per far tornare le corrispondenze astrologiche della Golden Dawn." },
   { id: "dodal", nome: "Marsiglia, Dodal", chip: "Dodal", nota: "Lione, inizio Settecento", ord: MARSIGLIA,
-    storia: "Jean Dodal era un cartaio di Lione attivo a inizio Settecento. Il suo mazzo, stampato con matrici di legno e colorato a mano con stampini, è uno dei più antichi tarocchi di tipo marsigliese giunti fino a noi. Le edizioni moderne lo usano spesso come modello." },
+    storia: "Jean Dodal era un cartaio di Lione attivo nei primi due decenni del Settecento; il suo mazzo si data in genere fra il 1701 e il 1715. Lione era allora uno dei grandi centri europei della carta da gioco, e buona parte della produzione partiva per la Svizzera e l'Italia. Le figure erano incise su matrici di legno, stampate in nero e poi colorate con stampini, un colore per volta: da qui le macchie di colore che escono dai contorni. Le scritte contengono errori e abbreviazioni curiose, segno che gli incisori copiavano modelli più vecchi senza sempre capirli. Dodal appartiene al cosiddetto Marsiglia di tipo I, più arcaico del modello di Conver, ed è oggi molto studiato proprio perché conserva dettagli che le edizioni successive hanno perso." },
   { id: "conver", nome: "Marsiglia, Conver", chip: "Conver", nota: "Marsiglia 1760", ord: MARSIGLIA,
-    storia: "Nicolas Conver, maestro cartaio di Marsiglia, firmò questo mazzo nel 1760. È il riferimento classico del Tarot de Marseille: la maggior parte delle edizioni novecentesche, a partire da quelle di Grimaud, discende da questo modello." },
+    storia: "Nicolas Conver, maestro cartaio di Marsiglia, firmò questo mazzo nel 1760 (la data è incisa sul Due di Denari), e le sue matrici furono riusate dai successori fino all'Ottocento. È il modello di tipo II, quello che oggi si intende quando si dice «Marsiglia». La sua fortuna nel Novecento dipende da una ristampa: nel 1930 la ditta parigina Grimaud pubblicò un «Ancien Tarot de Marseille» curato da Paul Marteau, ricavato dal modello di Conver ma con colori semplificati. Quel mazzo è diventato la base di quasi tutte le edizioni successive, fino al restauro di Alejandro Jodorowsky e Philippe Camoin del 1997. Con il Marsiglia di Conver lavorarono anche gli esoteristi francesi dell'Ottocento, prima di disegnare mazzi propri." },
   { id: "bendov", nome: "Marsiglia, Ben-Dov", chip: "Ben-Dov", nota: "Restauro moderno", ord: MARSIGLIA,
-    storia: "Ricostruzione digitale moderna dello stile marsigliese settecentesco, opera di Yoav Ben-Dov, che ha ripulito e ridisegnato i contorni delle incisioni antiche. Non è un originale d'epoca, ma mostra come potevano apparire colori e tratti freschi di stampa." },
+    storia: "Il CBD Tarot (Conver Ben-Dov) è una ricostruzione moderna del mazzo di Conver del 1760, curata dall'insegnante israeliano di tarocchi Yoav Ben-Dov. A partire da scansioni di esemplari antichi, Ben-Dov ha ridisegnato i contorni, corretto le sbavature di stampa e ripristinato colori pieni e uniformi, cercando di restare fedele alle incisioni originali. Ha poi diffuso le immagini con una licenza libera, perché potessero circolare senza vincoli. Non è un originale d'epoca, ma permette di vedere come doveva apparire un Marsiglia appena uscito dalla bottega, prima che secoli di uso e di ristampe consumassero il tratto." },
   { id: "renault", nome: "Besançon, Renault", chip: "Renault", nota: "Besançon, circa 1820", ord: MARSIGLIA,
-    storia: "Il tipo di Besançon, diffuso nella Francia orientale e in Svizzera, sostituisce la Papessa con Giunone e il Papa con Giove, probabilmente per evitare le figure religiose. Questo mazzo è del cartaio Renault, attivo a Besançon intorno al 1820." },
+    storia: "Il tipo di Besançon nacque nel Settecento nelle zone di lingua tedesca e nell'Alsazia, e fu poi prodotto soprattutto a Besançon, nella Franca Contea, per il mercato svizzero e tedesco. Rispetto al Marsiglia cambia due carte: la Papessa diventa Giunone, con il pavone, e il Papa diventa Giove, con l'aquila. La spiegazione più accettata è che nelle regioni protestanti, e in generale in un'epoca di controversie religiose, le figure di un papa e di una papessa fossero imbarazzanti, e le divinità classiche offrissero un sostituto neutro. Il resto delle figure segue da vicino il modello marsigliese. Questo mazzo è del cartaio Renault, attivo a Besançon intorno al 1820, quando il tipo era al suo massimo di diffusione." },
   { id: "lequart", nome: "Parigi, Lequart", chip: "Lequart", nota: "Parigi, Ottocento", ord: MARSIGLIA,
-    storia: "Mazzo del cartaio parigino Lequart, stampato nell'Ottocento secondo il modello marsigliese. Mostra la fase in cui i tarocchi erano ormai noti a Parigi anche come strumento di cartomanzia." },
+    storia: "Mazzo stampato a Parigi dalla ditta Lequart nella seconda metà dell'Ottocento, secondo il modello marsigliese. Come molti cartai dell'epoca, Lequart riprese matrici e disegni settecenteschi, adattandoli alla stampa industriale: i tratti sono più regolari e i colori più uniformi rispetto ai mazzi lionesi. È il momento in cui i tarocchi, a Parigi, conducono una doppia vita: nei caffè si continua a giocare a tarot, mentre negli stessi anni Lévi, Papus e i circoli occultisti ne fanno un libro di sapienza segreta, e la cartomanzia diventa un mestiere di strada e di salotto." },
   { id: "wirth", nome: "Oswald Wirth", chip: "Wirth", nota: "Parigi 1889, esoterico", ord: MARSIGLIA,
-    storia: "Nel 1889 Oswald Wirth disegnò i soli 22 arcani maggiori su commissione di Stanislas de Guaita, come tarocchi esoterici: figure marsigliesi ridisegnate, con le lettere ebraiche e un simbolismo ermetico. Fu uno dei primi mazzi pensati per l'occultismo." },
+    storia: "Oswald Wirth, occultista e massone svizzero, era il segretario di Stanislas de Guaita, fondatore dell'Ordine cabalistico della Rosa-Croce. Su suo incarico disegnò nel 1889 i soli 22 arcani maggiori, pubblicati come <i>Les 22 Arcanes du Tarot kabbalistique</i> in tiratura limitata. Partì dalle figure marsigliesi e le «corresse» secondo le teorie di Éliphas Lévi: aggiunse in alto le lettere ebraiche, cambiò colori e dettagli per renderli simbolici e trasformò, per esempio, i cavalli del Carro in due sfingi, una bianca e una nera, come Lévi aveva descritto. Lo stesso anno Papus riprodusse queste carte nel suo <i>Le Tarot des Bohémiens</i>. Wirth tornò sul mazzo per tutta la vita e nel 1927 pubblicò <i>Le Tarot des imagiers du Moyen Âge</i>, un testo che ha formato generazioni di lettori francesi e italiani." },
 ];
 const NOTE = {
-  matto: "È l'unico trionfo senza numero. Nel gioco originale corrisponde alla Scusa, che non vince e non perde. Nelle immagini antiche è un vagabondo con bastone e fagotto, spesso morso da un cane.",
-  mago: "In italiano è il Bagatto, in francese Le Bateleur: un giocoliere da fiera che mostra i suoi oggetti su un tavolino. Waite lo trasformò in mago con i quattro semi sul tavolo e il simbolo dell'infinito.",
-  papessa: "Nei mazzi milanesi del Quattrocento si identifica a volte con Suor Manfreda, la Maifreda da Pirovano condannata per eresia nel 1300, ma è un'ipotesi. Nei mazzi di Besançon è sostituita da Giunone.",
-  imperatrice: "Compagna dell'Imperatore nel gruppo delle figure di potere (Papessa, Imperatrice, Imperatore, Papa) che apre la serie dei trionfi. Porta scettro e scudo con l'aquila.",
-  imperatore: "Figura del potere temporale, con scettro, globo e scudo con l'aquila imperiale. Nelle liste antiche dei trionfi è il pari dell'autorità religiosa del Papa.",
-  papa: "Il Papa del Marsiglia ha il triplice scettro e due chierici ai piedi. Waite lo chiamò Gerofante. Nei mazzi di Besançon diventa Giove.",
-  amanti: "Nei mazzi più antichi è una coppia benedetta, forse un fidanzamento. Nel Marsiglia è un giovane tra due donne con Cupido che scocca la freccia, cioè la scelta. Nel Waite sono Adamo ed Eva.",
-  carro: "Richiama il trionfo romano, il corteo da cui i trionfi prendono il nome. Nel Marsiglia i cavalli sono due; Waite li sostituisce con due sfingi.",
-  giustizia: "È una delle quattro virtù cardinali, con Forza e Temperanza (manca la Prudenza). Ha spada e bilancia. Nel Marsiglia è l'arcano 8, nel Waite l'11.",
-  eremita: "Vecchio con lanterna e bastone. Negli antichi mazzi italiani era chiamato anche il Gobbo o il Tempo e portava una clessidra. In Francia è L'Hermite.",
-  ruota: "Illustra la Rota Fortunae, motivo medievale reso celebre da Boezio nella Consolazione della filosofia: figure che salgono e scendono sulla ruota del destino.",
-  forza: "Virtù cardinale: una donna doma un leone. Waite la mise all'8 e la Giustizia all'11, per ragioni astrologiche legate alla Golden Dawn.",
-  appeso: "L'uomo appeso per un piede rimanda alla pittura infamante, usata nell'Italia medievale per raffigurare i traditori. Solo più tardi è stato letto come sacrificio o sospensione.",
-  morte: "Nel Marsiglia questo arcano di solito non porta il nome: è l'arcano XIII senza titolo. Lo scheletro con la falce rimanda alla Danza macabra del tardo Medioevo.",
-  temperanza: "Virtù cardinale: un angelo travasa liquido da un vaso all'altro, immagine della giusta misura.",
-  diavolo: "Il demone alato domina due figure incatenate. È una delle immagini più vicine all'iconografia medievale dell'Inferno.",
-  torre: "In Francia è La Maison Dieu, la Casa di Dio: una torre colpita dal fulmine da cui cadono due figure. Alcune letture la collegano alla Torre di Babele.",
-  stella: "Una donna nuda versa acqua sotto una grande stella; il Marsiglia ne mostra otto in tutto. Nella tradizione cristiana ricorda la Speranza.",
-  luna: "Cani o lupi che ululano, due torri e una creatura d'acqua: nel Marsiglia un gambero, in altri mazzi uno scarabeo.",
-  sole: "Nel Marsiglia il Sole illumina due bambini; Waite lo cambia in un bambino a cavallo con una bandiera.",
-  giudizio: "Si ispira al Giudizio universale: un angelo suona la tromba e i morti risorgono dalle tombe.",
-  mondo: "Una figura danza dentro una corona, con quattro figure agli angoli: i simboli dei quattro evangelisti. Chiude la serie dei trionfi.",
+  matto: [
+    "È l'unico trionfo senza numero. Nel gioco non vince e non perde: si gioca al posto di una carta che non si vuole dare, e per questo in Francia si chiama ancora oggi l'Excuse, la Scusa. Nel mazzo Visconti-Sforza è un povero vestito di stracci, con piume nei capelli, scalzo: il «folle» delle corti e delle strade, figura insieme comica e inquietante.",
+    "Nel Marsiglia diventa Le Mat, un vagabondo con bastone e fagotto, morso ai calzoni da un cane o da un gatto. Gli esoteristi non sapevano dove collocarlo: Lévi lo mise fra il XX e il XXI arcano, associato alla lettera shin; la Golden Dawn lo spostò all'inizio, come zero, con la lettera aleph. Waite lo dipinse come un giovane spensierato sull'orlo di un precipizio, con una rosa bianca e un cane bianco: da escluso a pellegrino all'inizio del viaggio.",
+  ],
+  mago: [
+    "In italiano è il Bagatto, in francese Le Bateleur: un giocoliere o un imbonitore da fiera che mostra bicchieri, dadi e coltelli su un tavolino. È il trionfo più basso, ma nel gioco vale molti punti se si riesce a farlo vincere nell'ultima mano. L'etimologia di «bagatto» è incerta; probabilmente richiama «bagattella», una cosa da poco.",
+    "Gli esoteristi lo promossero da ciarlatano a iniziato. Lévi gli diede la lettera aleph e ne fece l'immagine dell'uomo che padroneggia gli elementi; la Golden Dawn gli assegnò beth e il pianeta Mercurio. Waite lo trasformò in un mago con una mano alzata verso il cielo e l'altra verso terra, il simbolo dell'infinito sopra il capo e sul tavolo i quattro semi: coppa, denaro, spada e bastone, cioè i quattro elementi.",
+  ],
+  papessa: [
+    "Una donna con abito religioso e tiara papale è una figura strana, e nessuno sa con certezza che cosa rappresentasse. Nel 1966 la studiosa Gertrude Moakley propose di riconoscervi Suor Manfreda, cioè Maifreda da Pirovano, parente dei Visconti, eletta «papessa» dalla setta dei guglielmiti e condannata dall'Inquisizione nel 1300. Altri pensano alla leggendaria papessa Giovanna, o a un'allegoria della Fede o della Chiesa.",
+    "Proprio perché imbarazzante, la carta fu spesso sostituita: nel tipo di Besançon diventa Giunone, nei mazzi belgi il Capitano, nel Tarocchino bolognese del Settecento le quattro figure di potere furono cambiate in quattro Mori. Waite la chiamò High Priestess, la Grande Sacerdotessa: siede fra le colonne del Tempio di Salomone, Boaz e Jachin, con un rotolo su cui si legge TORA e una falce di luna ai piedi.",
+  ],
+  imperatrice: [
+    "Apre, con l'Imperatore, la serie delle figure di potere: Papessa, Imperatrice, Imperatore e Papa formano una piccola gerarchia, due poteri spirituali e due temporali, uno maschile e uno femminile. Nel mazzo Visconti-Sforza porta la corona e uno scudo con l'aquila imperiale, simbolo che i Visconti usavano come vicari dell'imperatore.",
+    "Nel Marsiglia siede di fronte, con scettro e scudo con l'aquila, e porta spesso le ali o lo schienale del trono alle spalle. La tradizione esoterica ne fece la Natura feconda: per la Golden Dawn corrisponde a Venere e alla lettera daleth, la porta. Waite la dipinse in un campo di grano, con il simbolo di Venere sullo scudo e una corona di dodici stelle, i segni dello zodiaco.",
+  ],
+  imperatore: [
+    "È il potere temporale per eccellenza: scettro, globo e scudo con l'aquila. Nelle liste antiche dei trionfi segue l'Imperatrice e precede il Papa, e le due coppie si specchiano: autorità della terra e autorità del cielo. Nel Marsiglia appare spesso di profilo, seduto, con le gambe incrociate a formare una specie di 4, posizione che gli esoteristi trovarono carica di significato.",
+    "La Golden Dawn lo associò alla lettera heh e al segno dell'Ariete; per questo Waite gli diede un trono decorato con teste di montone e un paesaggio di montagne aride, a sottolineare la severità e l'ordine. Nel Tarocchino bolognese, quando le figure di potere furono sostituite dai Mori, perse la sua identità imperiale.",
+  ],
+  papa: [
+    "Il Papa del Marsiglia porta la tiara, il bastone con la triplice croce e benedice due chierici inginocchiati, visti di spalle. È la figura dell'autorità spirituale, e come la Papessa ebbe una storia difficile: nei mazzi di Besançon diventa Giove, nei mazzi belgi Bacco, a Bologna uno dei Mori.",
+    "Gli occultisti lo interpretarono come il maestro della tradizione esoterica, il custode della dottrina nascosta. Waite lo chiamò Hierophant, con un termine preso dai misteri eleusini: il sacerdote che mostra le cose sacre. Ai suoi piedi pose due chiavi incrociate, quelle di san Pietro, e la Golden Dawn gli assegnò il Toro e la lettera vav.",
+  ],
+  amanti: [
+    "Nei mazzi più antichi è una coppia che si dà la mano sotto un Cupido bendato: un fidanzamento o un matrimonio, forse un ricordo delle nozze fra Francesco Sforza e Bianca Maria Visconti nel 1441. È anche un'eco dei Trionfi di Petrarca, dove il primo trionfo è quello dell'Amore.",
+    "Nel Marsiglia la carta si intitola L'Amoureux, al singolare: un giovane sta fra due donne, una più anziana e una più giovane, mentre dall'alto Cupido scocca la freccia. Da qui la lettura come scelta, fra virtù e piacere, fra madre e sposa. Waite tornò alla coppia: Adamo ed Eva nudi nel giardino, con l'albero della conoscenza e il serpente, sotto l'arcangelo Raffaele. La Golden Dawn le associò i Gemelli e la lettera zayin.",
+  ],
+  carro: [
+    "Richiama il trionfo romano, il corteo del generale vittorioso, ed è forse la carta che spiega meglio il nome «trionfi»: nella cultura del Quattrocento erano popolarissimi i cortei allegorici e i Trionfi di Petrarca, in cui ogni figura vince sulla precedente come le carte nel gioco. Nel mazzo Visconti-Sforza sul carro siede una donna, non un guerriero.",
+    "Nel Marsiglia un giovane coronato guida due cavalli che sembrano tirare in direzioni opposte, e le spalline dell'armatura mostrano due volti, la luna crescente e la calante. Lévi descrisse il carro trainato da due sfingi, una bianca e una nera, e così fecero Wirth e Waite. Per la Golden Dawn corrisponde al Cancro e alla lettera cheth.",
+  ],
+  giustizia: [
+    "È una delle quattro virtù cardinali, con Forza e Temperanza. La quarta, la Prudenza, manca: alcuni pensano che sia nascosta in un'altra carta, come l'Eremita o la Stella, altri che il gioco non avesse bisogno della serie completa. La donna con spada e bilancia è la stessa delle sale di giustizia dei palazzi comunali italiani.",
+    "Nel Marsiglia è l'arcano VIII, nel Waite l'XI. Lo scambio con la Forza fu deciso dalla Golden Dawn per far corrispondere la Giustizia alla Bilancia e la Forza al Leone secondo l'ordine delle lettere ebraiche. Nell'ordine bolognese antico la Giustizia stava invece molto più in alto, vicino all'Angelo: un indizio che le serie dei trionfi variavano da città a città.",
+  ],
+  eremita: [
+    "Nel mazzo Visconti-Sforza è un vecchio con una clessidra: il Tempo, cioè Saturno, che consuma ogni cosa. Nelle liste italiane si chiama anche il Gobbo o il Vecchio. Nei Trionfi di Petrarca il Tempo vince sulla Fama, e la carta era forse un ricordo di quel corteo.",
+    "Nel Marsiglia la clessidra diventa una lanterna, forse per un errore di copiatura, e il vecchio si trasforma in un eremita, L'Hermite, che cerca nel buio. Da lì nasce l'immagine moderna del saggio solitario e della ricerca interiore. Per la Golden Dawn corrisponde alla Vergine e alla lettera yod; Waite lo pose in cima a una montagna innevata, con una stella a sei punte nella lanterna.",
+  ],
+  ruota: [
+    "Illustra la Rota Fortunae, la ruota della Fortuna resa celebre da Boezio nella Consolazione della filosofia (VI secolo) e scolpita su tante cattedrali. Nel mazzo Visconti-Sforza la ruota porta quattro figure con cartigli latini: regnabo (regnerò), regno (regno), regnavi (ho regnato), sum sine regno (sono senza regno). Chi sale ha orecchie d'asino: la Fortuna rende stolti.",
+    "Nel Marsiglia le figure sono diventate tre strani animali, uno che sale, uno che scende e uno seduto in cima con una corona. Waite riempì la carta di simboli esoterici: una sfinge, il dio Anubi, un serpente, le lettere TARO o ROTA sul cerchio e ai quattro angoli le creature dei quattro evangelisti. La Golden Dawn le assegnò Giove e la lettera kaph.",
+  ],
+  forza: [
+    "Virtù cardinale. Nel mazzo Visconti-Sforza è un uomo con una clava che abbatte un leone: Ercole e il leone di Nemea. Nel Marsiglia la figura diventa una donna con un grande cappello che apre, quasi senza sforzo, le fauci di un leone: una forza che non distrugge ma governa.",
+    "Waite la spostò all'VIII posto e mise la Giustizia all'XI, per ragioni astrologiche legate alla Golden Dawn: alla Forza toccava il Leone, con la lettera teth. Diede alla donna il simbolo dell'infinito sopra il capo, come al Mago, e una ghirlanda di fiori che la lega al leone. L'idea della forza dolce, dell'istinto domato con la gentilezza, è in gran parte una lettura moderna.",
+  ],
+  appeso: [
+    "Un uomo appeso per un piede, con le mani dietro la schiena: è l'immagine della pittura infamante, usata nelle città italiane del Trecento e del Quattrocento per raffigurare sui muri i traditori e i debitori fuggiti. Nelle prime liste dei trionfi la carta si chiama infatti il Traditore. Chi la guardava allora pensava alla vergogna pubblica, non al sacrificio.",
+    "Gli occultisti la rilessero come immagine dell'iniziato che rovescia il proprio punto di vista: Lévi notò che le gambe formano una croce sopra un triangolo. La Golden Dawn le assegnò l'elemento acqua e la lettera mem. Waite aggiunse un'aureola intorno al capo e un'espressione serena: da traditore punito a uomo sospeso in una resa consapevole.",
+  ],
+  morte: [
+    "Lo scheletro con la falce rimanda alla Danza macabra e al Trionfo della Morte dipinto su tanti cimiteri e chiese del tardo Medioevo, dopo le grandi pestilenze: la Morte che non risparmia né papi né re. Nel mazzo Visconti-Sforza è uno scheletro con un arco. Nei Trionfi di Petrarca la Morte vince sulla Castità.",
+    "Nel Marsiglia la carta di solito non porta nome: è «l'arcano senza nome», il XIII, e lo scheletro miete un campo in cui spuntano teste e mani, alcune coronate. Waite la mostrò come un cavaliere in armatura nera su un cavallo bianco, con uno stendardo con una rosa bianca, davanti a cui cadono un re, un vescovo, una fanciulla e un bambino. La Golden Dawn le diede lo Scorpione e la lettera nun. La lettura come trasformazione e non come morte fisica è moderna.",
+  ],
+  temperanza: [
+    "Virtù cardinale: una figura femminile travasa liquido da un vaso all'altro. Nel Medioevo l'immagine indicava la pratica di allungare il vino con l'acqua, cioè la misura; nel mazzo Visconti-Sforza è una dama elegante, senza ali.",
+    "Nel Marsiglia è un angelo con le ali spiegate, e il liquido scorre in obliquo, in modo quasi impossibile, come se sfidasse la gravità. Gli alchimisti e gli occultisti vi videro la mescolanza degli opposti, l'unione di acqua e fuoco. Waite pose l'angelo con un piede nell'acqua e uno sulla terra, un triangolo nel quadrato sul petto e un sentiero verso una corona all'orizzonte. Per la Golden Dawn corrisponde al Sagittario e alla lettera samekh.",
+  ],
+  diavolo: [
+    "Manca nel mazzo Visconti-Sforza più completo, insieme alla Torre: non sappiamo come fosse nelle corti milanesi. Le prime immagini conservate vengono da mazzi stampati del Cinquecento. Nel Marsiglia il demone ha ali di pipistrello, corna, seni e un volto sul ventre, e tiene legate due piccole figure con corna e coda: un'immagine vicina agli affreschi medievali dell'Inferno.",
+    "Lévi disegnò il Baphomet, un essere caprino con le ali e una fiaccola fra le corna, e Waite modellò il suo Diavolo su quell'immagine. Le due figure incatenate diventano un Adamo ed Eva degradati; le catene però sono larghe, e potrebbero sfilarsele. La Golden Dawn gli assegnò il Capricorno e la lettera ayin.",
+  ],
+  torre: [
+    "Anche questa carta manca nel mazzo Visconti-Sforza. Nelle liste italiane ha nomi diversi: la Casa del Diavolo, la Saetta, il Fuoco, la Sagitta. Era forse l'immagine della bocca dell'Inferno o della punizione celeste sull'orgoglio, come la Torre di Babele.",
+    "In Francia si chiama La Maison Dieu, la Casa di Dio, nome che resta un enigma: forse un'ironia, forse un ricordo degli ospedali chiamati «Hôtel-Dieu», forse un errore per «maison du diable». Nel Marsiglia un fuoco o un fulmine colpisce la cima della torre e due figure cadono a terra fra palline colorate. Waite fece cadere la corona dalla cima e aggiunse ventidue gocce di fuoco, tante quante le lettere ebraiche. Per la Golden Dawn è Marte, con la lettera peh.",
+  ],
+  stella: [
+    "Nel mazzo Visconti-Sforza è una dama che tiene in mano una stella, come le figure dei pianeti e delle sfere celesti. Stella, Luna e Sole formano una sequenza cosmica: le luci del cielo, dalla più piccola alla più grande, che vincono le figure della terra.",
+    "Nel Marsiglia una giovane nuda, inginocchiata presso un fiume, versa acqua da due brocche; sopra di lei splende una grande stella con altre sette più piccole, e su un albero si posa un uccello. Waite conservò la scena aggiungendo un ibis, l'uccello di Thot. La Golden Dawn le diede l'Acquario e la lettera tzaddi. Il legame con la speranza viene in gran parte dalla tradizione cristiana della stella che guida.",
+  ],
+  luna: [
+    "Nel mazzo Visconti-Sforza è una donna che regge una falce di luna; in altri mazzi italiani del Quattrocento compaiono astronomi che misurano il cielo con il compasso. La Luna era il pianeta più vicino alla terra, signore dei mutamenti, dell'umidità e della follia.",
+    "Il Marsiglia inventò il paesaggio notturno che tutti conoscono: due cani, o un cane e un lupo, che ululano alla luna, due torri ai lati e in basso una pozza da cui emerge un gambero. Le gocce che salgono verso la luna rimandano alla credenza che la luna attirasse gli umori della terra. Waite aggiunse un sentiero che va verso le montagne. Per la Golden Dawn corrisponde ai Pesci e alla lettera qoph.",
+  ],
+  sole: [
+    "Nel mazzo Visconti-Sforza un putto alato vola su un paesaggio tenendo in mano una testa rossa e raggiante: il Sole. Nel gioco era una delle carte più alte, e nella gerarchia delle luci vince sulla Luna e sulla Stella.",
+    "Nel Marsiglia due fanciulli quasi nudi, forse gemelli, si tengono per mano davanti a un muretto sotto un grande sole da cui cadono gocce colorate. Gli esoteristi vi lessero i Gemelli celesti o l'unione degli opposti. Waite sostituì i due bambini con un solo bambino nudo su un cavallo bianco, con uno stendardo rosso e girasoli dietro il muro. Per la Golden Dawn è il Sole stesso, con la lettera resh.",
+  ],
+  giudizio: [
+    "In Italia la carta si chiamava spesso l'Angelo: un angelo suona la tromba e i morti risorgono dalle tombe, come nelle grandi rappresentazioni del Giudizio universale. Nell'ordine bolognese e fiorentino l'Angelo era il trionfo più alto, sopra il Mondo; nell'ordine milanese e marsigliese è il penultimo.",
+    "Nel Marsiglia la tromba porta una bandiera con una croce e dalla tomba escono un uomo, una donna e un bambino visto di spalle. Waite rese la scena più ampia, con famiglie che si alzano da bare galleggianti sul mare. La Golden Dawn le assegnò l'elemento fuoco e la lettera shin. La lettura moderna come risveglio e rinascita interiore deriva dagli occultisti dell'Ottocento.",
+  ],
+  mondo: [
+    "Chiude la serie dei trionfi. Nel mazzo Visconti-Sforza due putti sorreggono un globo in cui si vede una città fortificata: il mondo terreno, o forse la Gerusalemme celeste. Nei Trionfi di Petrarca l'ultimo trionfo è quello dell'Eternità, che vince sul Tempo.",
+    "Nel Marsiglia una figura nuda, coperta solo da una sciarpa, danza dentro una corona ovale di foglie; ai quattro angoli stanno l'angelo, l'aquila, il leone e il toro, i simboli dei quattro evangelisti, presi dall'iconografia del Cristo in maestà. Gli occultisti vi videro l'anima del mondo o l'androgino perfetto. Per la Golden Dawn corrisponde a Saturno e alla lettera tav, l'ultima dell'alfabeto ebraico.",
+  ],
+};
+/* una domanda su cui riflettere per ciascun arcano */
+const DOMANDA = {
+  matto: "Quale passo faresti se non avessi paura di sbagliare?",
+  mago: "Quali strumenti hai già in mano e non stai usando?",
+  papessa: "Che cosa sai già, in silenzio, e non ti sei ancora detto?",
+  imperatrice: "Che cosa chiede di essere nutrito e fatto crescere?",
+  imperatore: "Dove servono regole chiare, e dove invece stai stringendo troppo?",
+  papa: "A chi ti rivolgi per un consiglio, e di chi ti fidi davvero?",
+  amanti: "Quale scelta stai rimandando, e che cosa ti dice il cuore?",
+  carro: "Verso dove stai guidando, e chi tiene davvero le redini?",
+  giustizia: "Di che cosa sei responsabile, e che cosa invece non dipende da te?",
+  eremita: "Di quanto silenzio hai bisogno per sentire la tua risposta?",
+  ruota: "Che cosa sta cambiando intorno a te, e come puoi assecondarlo?",
+  forza: "Dove puoi ottenere di più con la pazienza che con lo sforzo?",
+  appeso: "Come appare la situazione se la guardi capovolta?",
+  morte: "Che cosa è già finito e aspetta solo di essere lasciato andare?",
+  temperanza: "Quali due parti di te chiedono di essere mescolate con misura?",
+  diavolo: "Quale legame ti trattiene, e quanto è stretta davvero la catena?",
+  torre: "Che cosa costruito su basi fragili potrebbe crollare, e liberarti?",
+  stella: "In che cosa puoi tornare a sperare?",
+  luna: "Quale paura stai scambiando per realtà?",
+  sole: "Che cosa ti dà gioia, e come puoi farle più spazio?",
+  giudizio: "Quale chiamata senti, e che cosa del passato chiede di essere perdonato?",
+  mondo: "Che cosa hai portato a compimento, e sai riconoscerlo?",
 };
 const ALIAS = { renault: { papessa: "Giunone", papa: "Giove" } };
 const C = {
@@ -416,39 +520,176 @@ function verdetto(key, rov) {
   else return "FORSE. La situazione non è ancora chiara: riformula la domanda.";
   return ((b > 0) !== rov ? "SÌ" : "NO") + (rov ? ", con riserva." : ".");
 }
-function sintesi(cards) {
-  const n = cards.length, rov = cards.filter((c) => c.rov).length;
-  const has = (set) => set.filter((k) => cards.some((c) => c.key === k));
-  const nomi = (l) => l.map((k) => C[k][0]).join(", ");
-  const out = [];
-  if (rov === 0) out.push("Le energie scorrono liberamente: nessuna carta rovesciata.");
-  else if (rov * 2 > n) out.push(`${rov} carte su ${n} sono rovesciate: energie bloccate o interiorizzate, momento di revisione più che di azione.`);
-  else out.push(`${rov} carte su ${n} sono rovesciate: alcuni nodi da sciogliere.`);
-  const t = has(["ruota","morte","torre","giudizio"]);
-  if (t.length) out.push(`Arcani di trasformazione (${nomi(t)}): grandi cambiamenti all'orizzonte.`);
-  const p = has(["imperatrice","temperanza","stella","sole","mondo"]);
-  if (p.length >= 2) out.push(`Diversi arcani luminosi (${nomi(p)}): prospettiva favorevole.`);
-  const o = has(["eremita","appeso","diavolo","luna"]);
-  if (o.length >= 2) out.push(`Arcani d'ombra e introspezione (${nomi(o)}): serve lavoro interiore prima di agire.`);
+/* ---- sintesi: un racconto ragionato della stesa ---- */
+const tema = (c) => c.rov ? C[c.key][3].split(/[,.:]/)[0].trim().toLowerCase() : C[c.key][1].split(",")[0].trim();
+const nomeC = (c) => C[c.key][0] + (c.rov ? " a rovescio" : "");
+/* preposizione articolata: art("a", "Il Sole") -> "al Sole" */
+const ART = { a: ["al ", "alla ", "all'", "agli "], da: ["dal ", "dalla ", "dall'", "dagli "], in: ["nel ", "nella ", "nell'", "negli "] };
+function art(p, s) { const m = s.match(/^(Il |La |L'|Gli )/); return m ? ART[p][["Il ", "La ", "L'", "Gli "].indexOf(m[1])] + s.slice(m[1].length) : `${p} ${s}`; }
+const val = (c) => { const b = SI.has(c.key) ? 1 : NO.has(c.key) ? -1 : 0; return c.rov ? -b : b; };
+const numM = (k) => MARSIGLIA.indexOf(k); // numerazione marsigliese, Matto = 0
+const elenco = (l) => l.length < 2 ? l.join("") : l.slice(0, -1).join(", ") + " e " + l[l.length - 1];
+const tono = (v) => v > 0 ? "favorevole" : v < 0 ? "impegnativo" : "ambivalente";
+
+function racconto(cards, sp) {
+  const c = cards, T = (i) => `${nomeC(c[i])} (${tema(c[i])})`, P = (p, i) => art(p, T(i));
+  switch (sp.id) {
+    case "una-carta": return [
+      `Il tema del momento è ${tema(c[0])}. ${nomeC(c[0])} ${c[0].rov ? "chiede di guardare dove questa energia si è inceppata" : "indica la qualità da portare nella giornata"}: ${C[c[0].key][c[0].rov ? 3 : 2]}`,
+    ];
+    case "si-no": {
+      const k = c[0].key, base = SI.has(k) ? "è tradizionalmente una carta di assenso" : NO.has(k) ? "è tradizionalmente una carta di freno o di attesa" : "non ha una polarità netta";
+      return [`${C[k][0]} ${base}${c[0].rov ? ", ma esce rovesciata, e il rovesciamento ne inverte o ne attenua il senso" : ""}. Il verdetto è: ${verdetto(k, c[0].rov)} Più del sì o del no, conta il perché: ${C[k][c[0].rov ? 3 : 2]}`];
+    }
+    case "tre-carte": {
+      const d = val(c[2]) - val(c[0]);
+      return [
+        `Il racconto parte ${P("da", 0)}: è questo ciò che ha pesato nel passato e che ha preparato la situazione. Al centro, oggi, c'è ${T(1)}. La direzione indicata è ${T(2)}.`,
+        d > 0 ? "La traiettoria sale: da un punto di partenza più difficile si va verso una situazione più aperta. Ciò che si è vissuto sta già lavorando a favore." :
+        d < 0 ? "La traiettoria scende: si parte da una base più solida di quella verso cui si va. Il futuro non è scritto, ma conviene prepararsi e non dare nulla per scontato." :
+        "Passato e futuro hanno un tono simile: più che una svolta, la stesa descrive una continuità, e la carta centrale dice dove si può intervenire.",
+      ];
+    }
+    case "mente-corpo-spirito": {
+      const piani = ["la mente", "il corpo", "lo spirito"];
+      const min = [0, 1, 2].reduce((a, b) => val(c[b]) < val(c[a]) ? b : a), max = [0, 1, 2].reduce((a, b) => val(c[b]) > val(c[a]) ? b : a);
+      return [
+        `Nella mente agisce ${T(0)}; nel corpo ${T(1)}; nello spirito ${T(2)}.`,
+        val(c[min]) === val(c[max]) ? "I tre piani sono in equilibrio fra loro: nessuno prevale sugli altri." :
+        `Il piano più in salute sembra ${piani[max]}, quello che chiede più attenzione ${piani[min]}. Spesso è proprio il piano più forte a poter sostenere quello più fragile.`,
+      ];
+    }
+    case "situazione-ostacolo-consiglio": return [
+      `La situazione ruota intorno ${P("a", 0)}. Ciò che blocca o complica è ${T(1)}. La via indicata è ${T(2)}.`,
+      `Il consiglio non elimina l'ostacolo ma gli risponde: ${C[c[2].key][c[2].rov ? 3 : 2]}`,
+    ];
+    case "relazione": {
+      const s = val(c[0]) + val(c[1]);
+      return [
+        `Tu porti nel rapporto ${T(0)}; l'altra persona porta ${T(1)}. Il legame si regge su ${T(2)}, e a frenarlo è ${T(3)}. L'evoluzione possibile è ${T(4)}.`,
+        s > 0 ? "Le due posizioni personali hanno un tono positivo: c'è disponibilità da entrambe le parti." :
+        s < 0 ? "Le due posizioni personali sono entrambe in difficoltà: prima del rapporto, forse, ciascuno ha qualcosa da sistemare in sé." :
+        "Le due posizioni personali non coincidono: uno dei due sembra più disponibile dell'altro, ed è lì che va cercato l'equilibrio.",
+      ];
+    }
+    case "bivio": {
+      const a = val(c[1]) + val(c[2]), b = val(c[3]) + val(c[4]);
+      return [
+        `Si parte ${P("da", 0)}. Sulla strada A lo sviluppo è ${T(1)} e l'esito ${T(2)}. Sulla strada B lo sviluppo è ${T(3)} e l'esito ${T(4)}.`,
+        a > b ? "La strada A appare più scorrevole. Non è per forza quella giusta, ma è quella con meno resistenze." :
+        b > a ? "La strada B appare più scorrevole. Non è per forza quella giusta, ma è quella con meno resistenze." :
+        "Le due strade si equivalgono: le carte non scelgono al posto tuo, e la decisione dipende dai tuoi valori più che dalle circostanze.",
+      ];
+    }
+    case "ferro-di-cavallo": return [
+      `Dal passato, segnato ${P("da", 0)}, si arriva a un presente di ${tema(c[1])} (${nomeC(c[1])}), e il futuro prossimo porta ${T(2)}.`,
+      `Tu ti trovi in una posizione di ${tema(c[3])} (${nomeC(c[3])}), mentre l'ambiente intorno esprime ${tema(c[4])} (${nomeC(c[4])}). L'ostacolo principale è ${T(5)}, e l'esito finale è ${T(6)}, dal tono ${tono(val(c[6]))}.`,
+    ];
+    case "croce-celtica": return [
+      `Il cuore della questione è ${T(0)}, incrociato ${P("da", 1)}: è la tensione su cui si regge tutta la stesa.`,
+      `Sotto, nelle radici e in ciò che non si vede, c'è ${T(2)}; sopra, come obiettivo cosciente, ${T(4)}. ${val(c[2]) === val(c[4]) ? "Ciò che si vuole e ciò che si sente nel profondo vanno nella stessa direzione." : "Ciò che si desidera consapevolmente e ciò che agisce nel profondo non coincidono: vale la pena chiedersi quale dei due stia davvero guidando."}`,
+      `Il passato recente, ${T(3)}, sta lasciando il campo al futuro prossimo, ${T(5)}. Tu ti presenti come ${T(6)}, l'ambiente esprime ${T(7)}, e speranze e timori si concentrano ${P("in", 8)}.`,
+      `L'esito finale è ${T(9)}, dal tono ${tono(val(c[9]))}. ${c[9].key === c[8].key ? "" : val(c[9]) >= val(c[8]) ? "L'esito è almeno all'altezza delle speranze: i timori sono probabilmente più grandi del necessario." : "L'esito è più severo delle speranze: conviene tornare sul cuore della questione e sulla carta che lo incrocia."}`,
+    ];
+    case "ruota-dell-anno": {
+      const ms = c.map((x, i) => [i + 1, val(x)]);
+      const buoni = ms.filter((m) => m[1] > 0).map((m) => `${m[0]}`), duri = ms.filter((m) => m[1] < 0).map((m) => `${m[0]}`);
+      const svolte = c.map((x, i) => ["ruota", "morte", "torre", "giudizio"].includes(x.key) ? `il mese ${i + 1} (${C[x.key][0]})` : "").filter(Boolean);
+      return [
+        `L'anno si apre con ${T(0)} e si chiude con ${T(11)}.`,
+        `${buoni.length ? `I mesi più favorevoli sono: ${elenco(buoni)}.` : "Nessun mese ha un tono decisamente favorevole."} ${duri.length ? `Chiederanno più attenzione i mesi ${elenco(duri)}.` : "Nessun mese ha un tono decisamente difficile."}`,
+        svolte.length ? `I momenti di svolta cadono ne${svolte.length > 1 ? "i mesi" : "l"} ${elenco(svolte.map((s) => s.replace("il mese ", "")))}: lì un ciclo si chiude e un altro comincia.` : "Non compaiono arcani di grande svolta: un anno più di continuità che di rotture.",
+      ];
+    }
+    default: return [c.map((x, i) => `${sp.pos[i]}: ${T(i)}`).join("; ") + "."];
+  }
+}
+
+function sintesi(cards, sp, conRov) {
+  const n = cards.length, out = [];
+  const has = (l) => cards.filter((c) => l.includes(c.key));
+  const nomi = (l) => elenco(l.map((c) => C[c.key][0]));
+
+  out.push(["Il filo della lettura", ...racconto(cards, sp)]);
+
+  // carte rovesciate: solo se i rovesciamenti erano ammessi
+  if (conRov && n > 1) {
+    const r = cards.filter((c) => c.rov);
+    out.push(["Le carte rovesciate",
+      r.length === 0 ? "Nessuna carta è uscita rovesciata: le energie della stesa scorrono senza blocchi evidenti, e i significati vanno letti nella loro forma piena." :
+      r.length * 2 > n ? `${r.length} carte su ${n} sono rovesciate (${nomi(r)}). È una stesa introversa: molte forze sono trattenute, rallentate o rivolte verso l'interno. Più che il momento di agire, è il momento di capire che cosa le blocca.` :
+      `${r.length === 1 ? "Una sola carta è rovesciata" : `${r.length} carte su ${n} sono rovesciate`}: ${nomi(r)}. ${r.length === 1 ? "È il punto" : "Sono i punti"} in cui l'energia si inceppa; il resto della stesa scorre.`]);
+  }
+
+  // temi ricorrenti
+  if (n > 1) {
+    const temi = [];
+    const g = [
+      [["ruota", "morte", "torre", "giudizio"], "arcani di trasformazione", "qualcosa si sta chiudendo per fare posto al nuovo, e la stesa chiede di non trattenere ciò che ha fatto il suo tempo"],
+      [["imperatrice", "temperanza", "stella", "sole", "mondo"], "arcani luminosi", "la prospettiva generale è aperta e le risorse ci sono"],
+      [["eremita", "appeso", "diavolo", "luna"], "arcani d'ombra e d'introspezione", "serve lavoro interiore prima di agire: qualcosa va visto con onestà"],
+      [["papessa", "imperatrice", "imperatore", "papa"], "figure di autorità", "la questione tocca ruoli, gerarchie, figure di riferimento, il rapporto fra potere e responsabilità"],
+      [["giustizia", "forza", "temperanza"], "virtù cardinali", "la risposta sta nel carattere più che negli eventi: equilibrio, coraggio, misura"],
+      [["stella", "luna", "sole"], "luci del cielo", "la stesa guarda oltre l'immediato, verso speranze, sogni e chiarezza"],
+      [["matto", "carro", "eremita"], "figure in cammino", "è un tempo di movimento, di viaggio, di ricerca"],
+    ];
+    const sel = g.map(([ks, nome, senso]) => [has(ks), nome, senso]).filter(([h]) => h.length >= (n <= 3 ? 1 : 2))
+      .sort((x, y) => y[0].length - x[0].length).slice(0, 3);
+    for (const [h, nome, senso] of sel) temi.push(`${nome[0].toUpperCase() + nome.slice(1)} (${nomi(h)}): ${senso}.`);
+    if (temi.length) out.push(["I temi ricorrenti", ...temi]);
+  }
+
+  // i tre settenari
+  const sett = [0, 0, 0], matto = cards.some((c) => c.key === "matto");
+  cards.forEach((c) => { const x = numM(c.key); if (x > 0) sett[Math.floor((x - 1) / 7)]++; });
+  if (n >= 3) {
+    const lab = ["il mondo esterno e sociale: ruoli, scelte, volontà (arcani I–VII)", "il lavoro interiore: virtù, prove, tempo e trasformazione (VIII–XIV)", "le forze più grandi dell'individuo: ombre, crolli, luci, rinascita (XV–XXI)"];
+    const m = Math.max(...sett), dom = sett.map((v, i) => v === m ? i : -1).filter((i) => i >= 0);
+    out.push(["Il percorso degli arcani",
+      `In una lettura moderna diffusa, che si trova per esempio in Rachel Pollack, i 21 arcani numerati si dividono in tre file di sette, come tre tappe di un viaggio. ${dom.length === 1 ? `In questa stesa prevale la fila che riguarda ${lab[dom[0]]}.` : "Nessuna fila prevale nettamente: la questione attraversa più livelli insieme."}${matto ? " Il Matto, che sta fuori dalla serie, indica che chi consulta è il viaggiatore stesso, all'inizio o in mezzo al cammino." : ""}`]);
+  }
+
+  // la quintessenza
+  if (n >= 2) {
+    let s = cards.reduce((a, c) => a + numM(c.key), 0); const tot = s;
+    while (s > 22) s = String(s).split("").reduce((a, d) => a + +d, 0);
+    const k = s === 22 || s === 0 ? "matto" : MARSIGLIA[s];
+    const giaC = cards.some((c) => c.key === k);
+    out.push(["La quintessenza",
+      `Nella cartomanzia francese si sommano i numeri delle carte uscite e si riduce il totale finché non corrisponde a un arcano: è la «quintessenza», la carta nascosta che riassume la stesa. Qui la somma è ${tot} e porta ${art("a", C[k][0])} (${C[k][1]}). ${giaC ? "È già fra le carte uscite: il suo messaggio è dunque doppiamente sottolineato." : "Non è fra le carte uscite, e aggiunge una sfumatura: " + C[k][2]}`]);
+  }
+
+  // domanda finale
+  const pIdx = sp.pos.findIndex((p) => /consiglio|esito/i.test(p));
+  const chiave = cards[pIdx >= 0 ? pIdx : n - 1];
+  out.push(["Per riflettere",
+    `${st.q ? `Hai chiesto: «${st.q}». ` : ""}La carta di chiusura, ${C[chiave.key][0]}, lascia una domanda: ${DOMANDA[chiave.key]}`]);
   return out;
 }
 
 /* ============ impostazione ============ */
 function buildSetup() {
   $("#decks").innerHTML = DECKS.map((d) => `
-    <label class="deckopt"><input type="radio" name="deck" value="${d.id}" ${d.id === st.deck ? "checked" : ""}>
-      <img src="img/${d.id}/sole.jpg" alt=""><span><b>${d.nome}</b><small>${d.nota}</small></span></label>`).join("");
+    <label class="deckopt${d.manca ? " off" : ""}"><input type="radio" name="deck" value="${d.id}" ${d.id === st.deck ? "checked" : ""} ${d.manca ? "disabled" : ""}>
+      <img src="img/${d.id}/sole.jpg" alt="" onerror="this.style.visibility='hidden'"><span><b>${d.nome}</b><small>${d.manca ? "immagini in arrivo" : d.nota}</small></span></label>`).join("");
   $("#spread").innerHTML = SPREADS.map((s, i) => `<option value="${i}">${s.nome} (${s.pos.length})</option>`).join("");
   $("#spread").value = SPREADS.indexOf(st.spread);
   $("#descr").textContent = st.spread.descr;
-  $("#chips").innerHTML = DECKS.map((d) => `<button class="chip" data-d="${d.id}" aria-pressed="${d.id === st.deck}">${d.chip}</button>`).join("");
+  $("#chips").innerHTML = DECKS.map((d) => `<button class="chip" data-d="${d.id}" aria-pressed="${d.id === st.deck}" ${d.manca ? "disabled" : ""}>${d.chip}</button>`).join("");
   $("#pile").innerHTML = '<div class="pc"><div class="back"></div></div>'.repeat(5);
 }
 $("#decks").addEventListener("change", (e) => setDeck(e.target.value));
 $("#chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setDeck(b.dataset.d); });
 $("#spread").addEventListener("change", (e) => { st.spread = SPREADS[+e.target.value]; $("#descr").textContent = st.spread.descr; });
 
+/* un mazzo con immagini mancanti resta visibile ma non selezionabile */
+const carica = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = src; });
+async function verificaMazzi() {
+  await Promise.all(DECKS.map(async (d) => { d.manca = (await Promise.all(MARSIGLIA.map((k) => carica(`img/${d.id}/${k}.jpg`)))).includes(false); }));
+  buildSetup();
+}
 function setDeck(id) {
+  if (DECKS.find((d) => d.id === id)?.manca) return;
   st.deck = id;
   document.querySelectorAll('input[name="deck"]').forEach((r) => (r.checked = r.value === id));
   document.querySelectorAll("#chips .chip").forEach((c) => c.setAttribute("aria-pressed", c.dataset.d === id));
@@ -461,7 +702,7 @@ function setDeck(id) {
 /* ============ sfoglia il mazzo ============ */
 let galKey = "matto", galRev = false;
 function buildGal() {
-  $("#galtabs").innerHTML = DECKS.map((d) => `<button class="chip" data-d="${d.id}" aria-pressed="${d.id === st.deck}">${d.chip}</button>`).join("");
+  $("#galtabs").innerHTML = DECKS.map((d) => `<button class="chip" data-d="${d.id}" aria-pressed="${d.id === st.deck}" ${d.manca ? "disabled" : ""}>${d.chip}</button>`).join("");
   $("#galstoria").innerHTML = `<b>${deckInfo().nome}</b> · ${deckInfo().nota}. ${deckInfo().storia}`;
   $("#galgrid").innerHTML = deckInfo().ord.map((k) => `
     <button class="gc" data-k="${k}" aria-current="${k === galKey}" aria-label="${numero(k)}, ${C[k][0]}">
@@ -478,7 +719,7 @@ function showGal(k) {
     <p class="kw">${kw}</p>
     <h4>DRITTA</h4><p>${d}</p>
     <h4>ROVESCIATA</h4><p>${r}</p>
-    <h4>NOTA STORICA</h4><p>${NOTE[k]}</p>
+    <h4>NOTA STORICA</h4>${NOTE[k].map((p) => `<p>${p}</p>`).join("")}
     <div class="nav">
       <button class="btn ghost small" id="galprev" aria-label="Carta precedente">‹ Precedente</button>
       <button class="btn ghost small" id="galnext" aria-label="Carta successiva">Successiva ›</button>
@@ -560,9 +801,9 @@ async function avanti() {
     st.step = i;
     document.querySelectorAll(".slot.cur").forEach((s) => s.classList.remove("cur"));
     document.querySelectorAll(".entry.cur").forEach((s) => s.classList.remove("cur"));
-    const righe = sintesi(st.cards);
+    const sez = sintesi(st.cards, st.spread, st.rov);
     const el = document.createElement("div"); el.className = "synth";
-    el.innerHTML = `<h3>Sintesi</h3>${righe.map((r) => `<p>${esc(r)}</p>`).join("")}<p><i>I tarocchi offrono uno specchio per riflettere, non una sentenza.</i></p>`;
+    el.innerHTML = `<h3>Sintesi</h3>${sez.map(([t, ...ps]) => `<h4>${t}</h4>${ps.map((r) => `<p>${esc(r)}</p>`).join("")}`).join("")}<p><i>I tarocchi offrono uno specchio per riflettere, non una sentenza.</i></p>`;
     $("#entries").appendChild(el);
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
     st.busy = false; setProgress(); return;
@@ -600,7 +841,7 @@ async function avanti() {
     <div><p class="pos">${i + 1}. ${esc(st.spread.pos[i])}</p>
       <h3><span data-num="${c.key}">${numero(c.key)}</span> · ${nome} <small>${c.rov ? "rovesciata" : "dritta"}</small></h3>
       <p class="kw">${kw}</p><p class="t">${c.rov ? rov : dritto}</p>
-      <details><summary>Nota storica</summary><p>${NOTE[c.key]}</p></details>
+      <details><summary>Nota storica</summary>${NOTE[c.key].map((p) => `<p>${p}</p>`).join("")}</details>
       ${st.spread.id === "si-no" ? `<p class="verdict">${verdetto(c.key, c.rov)}</p>` : ""}
     </div>`;
   $("#entries").appendChild(e);
@@ -651,7 +892,7 @@ $("#start").addEventListener("click", iniziaLettura);
 $("#next").addEventListener("click", avanti);
 $("#auto").addEventListener("click", toggleAuto);
 $("#again").addEventListener("click", nuova);
-buildSetup();
+buildSetup(); verificaMazzi();
 </script>
 </body>
 </html>
